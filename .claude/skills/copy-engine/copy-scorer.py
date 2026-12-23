@@ -50,16 +50,31 @@ SOFT = {
     r"\bHR teams\b": "‘HR teams’ — use ‘recruitment agencies’",
 }
 
-def analyse(text):
+# Rules that belong to OUTBOUND copy only (cold DM / cold email). Applying them to
+# a LinkedIn post failed 31 of Reyhan's own 35 published posts: the `——` sign-off is
+# two em dashes, his deliberate closing beats ("Repeat.") read as telegram fragments,
+# and ALL-CAPS keyword CTAs are house style on a post. Measured 2026-10-14.
+OUTBOUND_ONLY = {r"—", r"#\w+"}
+
+
+def analyse(text, channel=""):
+    post = channel.lower() in {"linkedin", "skool", "post", "content"}
+    if post:
+        text = text.replace("——", "")      # exempt the mandatory sign-off separator
     flags = []
     for pat, msg in HARD.items():
+        if post and pat in OUTBOUND_ONLY:
+            continue
         for m in re.finditer(pat, text):
             flags.append(("HARD", msg, m.group(0).strip()[:40]))
     for pat, msg in SOFT.items():
         for m in re.finditer(pat, text, re.I):
             flags.append(("SOFT", msg, m.group(0).strip()[:40]))
-    # telegram fragments: a "sentence" of <=3 words that isn't a question/greeting
-    for seg in re.split(r"(?<=[.!?])\s+|\n", text):
+    # telegram fragments: a "sentence" of <=3 words that isn't a question/greeting.
+    # On a post, a one- or two-word beat as the FINAL line is Reyhan's own voice
+    # (content-os Section B exception, edit-learnings L11) - never flag it there.
+    segs = [] if post else [x for x in re.split(r"(?<=[.!?])\s+|\n", text) if x.strip()]
+    for idx, seg in enumerate(segs):
         s = seg.strip()
         if s and s.endswith(".") and 0 < len(s.split()) <= 3 and not s.lower().startswith(("hey", "hi", "best")):
             flags.append(("SOFT", f"telegram fragment ‘{s}’ — write a full sentence", s[:40]))
@@ -79,7 +94,7 @@ def main():
     ap.add_argument("--channel", default=""); ap.add_argument("--log")
     a = ap.parse_args()
     text = a.text or (open(a.file).read() if a.file else sys.stdin.read())
-    score, verdict, hard, flags = analyse(text)
+    score, verdict, hard, flags = analyse(text, a.channel)
     mark = "✅" if verdict == "PASS" else "❌"
     print(f"{mark} {a.label or 'copy'} [{a.channel}] — score {score}/100 — {verdict} ({hard} hard, {len(flags)} flags)")
     for lvl, msg, hit in flags:

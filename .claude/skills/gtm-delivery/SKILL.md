@@ -52,35 +52,60 @@ Track all 7 on the scorecard for every client. A client missing #1/#2/#4/#5/#6 i
 ### E. Data sources
 - Attio (active retainers, deal-closed dates, deal value, owner) · Slack (client channels for campaign activity + sentiment; team DMs) · Fireflies (client call notes) · Pulse (tasks/accountability) · DeliveryOS (milestones/targets, when queryable — Daniyal owns). Cross-check stats before writing (`feedback_preflight_check`). Never auto-send Slack messages — draft for Reyhan's approval.
 
+### F. Review evidence (added 2026-11-10 after a review missed the team channel and Reyhan's own messages)
+- F1. **A review is not complete until all of these are read:** every client channel · `#recruitergtm-team` (`C0ACDEJCLDQ`: weekly goals, EODs, Reyhan's instructions) · Reyhan's own messages since the last review (`from:<@U0AD7M61FLY>`) · DMs between Reyhan and each GTME · `#notifications` (Pulse weekly retainer report) · `#client-onboarding` · the morning brief in Reyhan's self-DM · Gmail for client escalations. State in the output what was not read.
+- F2. **`campaign_metrics` rows are running totals per campaign, not daily counts.** Never SUM them. Take latest minus the value N days ago, per campaign.
+- F3. **`retainers.health` is green on nearly every account, so ignore it.** `retainer_account_status` keeps a September narrative when a human has edited it (`updated_at` set): check `drafted_at` before quoting it.
+- F4. **A missing `slack_channel_id` does not mean no channel.** Search Slack by company name and read it directly. Pulse's red flag "no Slack channel" and the weekly report's "no live campaigns" are false whenever the channel or API keys are unlinked.
+- F5. **Roadmap ticks lag reality.** A 0% roadmap can have live campaigns. Confirm status from Slack and calls before calling something undone.
+- F6. **`slack_read_channel` with `oldest` returns the oldest N messages after that point,** so the newest ones can be cut off. Set `oldest` close to now, or read without it.
+- F7. **Check both directions against Attio:** WON deals missing from Pulse, and accounts marked ended in Pulse that the team is still servicing.
+- F8. **Do not read `retainers.monthly_amount` or `finance_payments`** unless Reyhan asks in that session (`feedback_no_financial_docs_access`).
+- F9. **Ranking rule:** explicit client escalation and dated promises first, then launches past D30 with nothing sent, then engines with falling results, then admin mismatches. Before ranking an account low-activity, check whether it is waiting on a client approval.
+
 ---
 
 ## Current Roster — from Pulse / DeliveryOS
 
-_Source of truth: the DeliveryOS Supabase `retainers` table (Pulse) + `retainer_members` joined to `profiles`. **Lead GTME = the member whose profile role is `team`** (Shmookh / Komal); `admin` = Reyhan (strategy) + Daniyal (operations@, automation). Pulled 2026-06-22. Re-query each run — Pulse is authoritative for roster + onboarding + engine; cross-check the gaps below._
+_Snapshot pulled 2026-11-10 from Pulse (`retainers`, `retainer_members`), Attio WON deals, Slack intros and Reyhan's DMs; pods and leads updated 2026-11-16 from Reyhan's pod assignments. Always re-query: this table goes stale within weeks. If the Pulse connector is down, read the Supabase tables directly. Owners below come from what the team and Reyhan actually said, because `retainer_members` is often wrong. Active = `retainers.status = 'active'`, excluding the `Internal` row._
 
-| Client | Company | Engine(s) | Lead GTME | Onboarded |
+| Client | Company | Engine(s) | Pod · Lead | Onboarded |
 |---|---|---|---|---|
-| Duncan Seward | IRG Law | OutboundOS | Shmookh | 10 Dec 2025 (ongoing) |
-| Georgiana Larg | Transilvania HR | OutboundOS | Shmookh | 15 Jan 2026 (ongoing) |
-| Daniel Cheetham | Captains Club | OutboundOS | Komal | 22 Apr 2026 (+7) |
-| Phil Feigenbaum | Huffman Associates | OutboundOS | ⚠️ none (Reyhan + Daniyal only) | 27 Apr 2026 |
-| Justin D'Aleo | Sourcera | OutboundOS + ContentOS | Shmookh | 28 Apr 2026 |
-| Paul Lingle | TriPax Resources | SourcingOS | ⚠️ none (Reyhan + Daniyal only) | 28 Apr 2026 |
-| Patrick How | HowRecruit | OutboundOS + ContentOS | Shmookh | 4 May 2026 (+7) |
-| Justin Williams | Ethix Staffing | OutboundOS + SourcingOS | Shmookh (primary) + Daniyal support | 22 May 2026 |
-| April Ben-sabat | Inner Circle Agency | OutboundOS | Komal | 4 Jun 2026 |
-| Mohammad Adris | Responsum | SourcingOS | Komal | 8 Jun 2026 |
-| Adrian Munoz | AlacHR Solutions | OutboundOS (VIP) | Komal | 15 Jun 2026 (+10) |
-| Christina Martins | Martins Investment Group | OutboundOS | Shmookh | date TBC in Pulse |
-| Özgür Özen | Vincuro | OutboundOS (Claude-DFY) | Daniyal | date TBC in Pulse |
+| Duncan Seward | IRG Law | OutboundOS (data build) | B · Hamza end to end | 10 Dec 2025 |
+| Georgiana Larg + Aimen | Transilvania HR | OutboundOS | A · Shmookh | 15 Jan 2026 |
+| Phil Feigenbaum + Jason, Kristen | Huffman Associates | OutboundOS | A · Daniyal | 27 Apr 2026 |
+| Paul Lingle + Ash | TriPax Resources | SourcingOS + BD | A · Daniyal | 28 Apr 2026 |
+| Mohammad Adris | Responsum | SourcingOS | No pod: close-out (pack sent by Komal 22 Oct; close in Pulse) | 8 Jun 2026 |
+| Patrick Henn | UniqOne | OutboundOS Lite: monthly extension from 1 Nov 2026, expected 5-6 months | B · Komal main (Reyhan, 3 Dec 2026) | 3 Jul 2026 |
+| Greg Schreiber + Matt Doyle | Vaspian + Axiom Talent | OutboundOS + SourcingOS | A · Shmookh (Axiom) + Daniyal (Vaspian) | 7 Jul 2026 |
+| Youri Pinnard | RH-Credit | OutboundOS + CV Intelligence build | B · Komal (comms + goals), Hamza (build) | 10 Aug 2026 |
+| Lauren Harris + Mark Hedges | Broad Street Search | OutboundOS | B · Komal (comms + goals), Hamza (Claude layer, from Daniyal) | 31 Aug 2026 |
+| ~~Adnan + Nazia Ahmed~~ | Oakbridge Talent | OutboundOS | Not renewing (Reyhan, 3 Dec 2026); moved to the community | 1 Sep 2026 |
+| Dan Curtin | Nitruc | OutboundOS | A · Daniyal (Reyhan, 3 Dec 2026) | 23 Sep 2026 |
+| Jeff Beutel | Tag-Search | OutboundOS | A · Shmookh | 1 Oct 2026 |
+| Eddie Halkett + Hannah James | Resource17 | OutboundOS | B · Komal main (comms + goals), Hamza (build) | 6 Oct 2026 |
+| Carl Wheatley + Mahin | X2 Talent | SourcingOS | B · Hamza end to end (Noroze on Mahin) | 26 Oct 2026 |
+| Sean McDermott | MCGI Corp | SourcingOS | B · Hamza end to end | Won 31 Oct; launch call 11 Nov |
+| Phillip Bell | Bell & Associates | OutboundOS | A · Shmookh | 6 Nov; launch call 12 Nov |
+| Darren Simmons | Executives In Sport Group (EISG) | Claude pilot + BD (scope being confirmed, see `memory/wiki/clients/eisg.md`) | A · Shmookh | Onboarding call 16 Nov 2026 |
+| Vince Dorazio | UpRecruit | OutboundOS + Claude AI Ops Manager + FounderOS Cockpit + MPC app | A · Daniyal (primary) + Shmookh; Komal community + education | 25 Nov 2026 (launch call) |
+| Jordan Schafer | Brhino Search | Claude AI Ops Manager + OutboundOS (3 playbooks + network reactivation) + 3 evergreen SourcingOS campaigns | B · Komal main (Reyhan, 14 Dec 2026); build support not assigned yet | Build from 14 Dec 2026; launch 11 Jan 2027; day 90 = 10 Apr 2027 |
+| Antony Bromhead + James Dees (signer Shawn Fowler) | Analog Solutions | Claude AI Ops Manager + SourcingOS | A · Shmookh (main) + Daniyal (support); Komal community + education (Reyhan, 7 Dec 2026) | 7 Dec 2026 (launch call); day 90 = 6 Mar 2027 |
 
-**By GTME:** Shmookh → Duncan, Georgiana, Justin D'Aleo, Patrick How, Christina, Justin W (primary). Komal → Responsum, Captains Club, Adrian, April. Daniyal → Vincuro + automation/implementation across all.
+**Pulse is now the source of truth for pods (2026-12-03):** every retainer has `pod` (A/B) and one main GTME in Pulse Agency; `list_retainers` returns `pod` and `main_gtme`. Read those first; this table is the fallback.
 
-**Pulse data gaps (fix with Daniyal):**
-- Justin D'Aleo (Sourcera) has **no `retainer_members` row** — add Shmookh.
-- Phil Feigenbaum + Paul Lingle have **no `team` GTME** (only Reyhan/Daniyal admins) — assign a lead.
-- Justin Williams still lists Komal as a member — per the ownership call she's off it: Shmookh primary + Daniyal support.
-- Christina Martins + Özgür Özen have **no `onboarding_date`** → can't compute timeline.
+**Pods (Reyhan, 2026-11-16; fully live by Fri 20 Nov 2026).** Supersedes the unconfirmed 2026-11-06 proposal.
+- **Pod A: Shmookh + Daniyal.** **Pod B: Komal + Hamza** (Komal owns client comms + goals, Hamza owns the builds; Carl, Sean, Duncan and Patrick are Hamza's end to end).
+- Reyhan is strategist on both pods.
+- **Komal (Reyhan, 2026-11-25):** two hats. Pod B GTME (comms + goals on the Pod B rows above, unchanged) AND community manager + educationist on every account. On Pod A accounts she is on for community + education only, so she goes in `retainer_members` on every account.
+- Capacity: each person carries 3-4 accounts alongside their work outside the pods. Pods do not need equal numbers.
+- The pod that wins each month gets a pod bonus. Reyhan sets the formula later; do not score or rank pods until it exists.
+
+**Ended in Pulse but still being serviced:** Justin Williams (Ethix): final website + Claude deliveries, routed through Komal and Daniyal.
+
+**Slack channels Pulse has not linked:** Nitruc `C0C3YLRPQFN` · Resource17 `C0C6MDWNMGF` · Tag-Search `C0C6YD2S7T2` · X2 Talent `C0CCFPMC1F0` · Bell `C0CFM5TK9J5` · MCGI `C0CDS2KSXJB`.
+
+**Pulse data gaps (fix with Daniyal, due Tue 17 Nov 2026):** `retainer_members` on every row must match the pod table above. EISG is assigned to Reyhan only. Patrick Henn still shows offboarding (forced red) but is OutboundOS Lite from 1 Nov. Responsum is past its offboarding buffer and needs closing. Dan Curtin, Jeff Beutel and Resource17 show no campaign data.
 
 > Salar left 2026-06-16 — don't assign to him. See `project_team_roles_june`.
 
@@ -98,7 +123,7 @@ Source of truth: `projects/deliveryos/deliveryos-schema.md`. Map every account t
 | `report_d75` | D75 | Performance report + scale recommendation |
 | `renewal_d90` | D90 | Validate, scale winners, renewal conversation |
 
-**Phases / targets:** P1 (M1): 2,000 email + 500 LinkedIn leads · P2 (M2): +1,500 email + 500 LinkedIn · P3 (M3): 5 positive replies (guarantee). SourcingOS swaps leads → **30–50 candidate conversations/mo**; ContentOS → **50k–100k impressions / 25k reach/mo**.
+**Phases / targets:** P1 (M1): 2,000 email + 500 LinkedIn leads · P2 (M2): +1,500 email + 500 LinkedIn · P3 (M3): 5 positive replies (the bar on every outbound account whether the agreement states it or not; an internal expectation, not a contractual guarantee: [[feedback_five_reply_expectation]]). SourcingOS swaps leads → **30–50 candidate conversations/mo**; ContentOS → **50k–100k impressions / 25k reach/mo**.
 
 **4-week sprint:** Discovery & Setup → Build → Launch → Full Operation.
 
@@ -107,7 +132,7 @@ Source of truth: `projects/deliveryos/deliveryos-schema.md`. Map every account t
 ## Workflow
 
 ### Step 1 — Lock the roster
-Pull active retainers from Attio (Sales Pipeline 2026, won + active). Confirm owner + engine(s) per account. Flag any account with no clear owner.
+Pull active retainers from Attio (Sales Pipeline 2026, won + active) and Pulse, then reconcile both ways (Rule F7). Confirm owner + engine(s) per account from Slack intros and Reyhan's messages, not `retainer_members` alone. Flag any account with no clear owner. List every client launching in the next 7 days from the calendar and `#client-onboarding`.
 
 ### Step 2 — Place each account on the timeline
 Compute current day (today − deal-closed). Note expected milestone/phase. This is the yardstick for "behind or on track."
@@ -119,6 +144,8 @@ For each account pull what's actually happening:
 - **Content (if ContentOS):** posts shipped, engagement % trend, approval-process friction.
 - **Transformation Standard:** Claude ops set up? Claude connected to their tools? Lead magnet? Newsletter?
 - **Client sentiment + comms:** Slack channel activity, any WhatsApp/escalation complaints, response speed.
+- **Promises:** every dated commitment made to the client and everything Reyhan personally owes them, from calls and Slack.
+- **Team and Reyhan context:** run the full Rule F1 list before moving on.
 
 ### Step 4 — Gap analysis
 Compare state vs (a) DeliveryOS milestone for the day-count, and (b) the 7-point Transformation Standard. Name every gap with its evidence.

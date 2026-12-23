@@ -38,7 +38,7 @@ Plan and maintain the RecruiterGTM YouTube channel: the 90-day topic slate, the 
 - E2. **Talent placement stays educational on YouTube.** Never pitch without ≥2 real sample candidates + video intros — those appear at the call/booking stage, not in the video. (`feedback_talent_needs_sample_candidates`)
 - E3. **No hard prices in titles.** Don't invent or mis-state tool/offer prices; DFY pilot benchmark ≈ $2,500/mo (not $2k) — keep it off the thumbnail. (`feedback_never_assume_tool_prices`)
 - E4. **Always use affiliate links** for any tool named in a description (Clay, Instantly, HeyReach, Apollo, Apify, Pin.com). (`feedback_always_use_affiliate_links`)
-- E5. **Approved stats only:** 650+ agencies audited · 200+ GTME placements (98% still in role at 18mo) · 50+ OutboundOS deployments · 82 Skool members · 4 yrs recruitment systems / 8 yrs GTM. NOT valid: "250+ placed across 300+ companies". (`feedback_preflight_check`)
+- E5. **Approved stats only:** the single list lives in `youtube-content/SKILL.md` rule C1 (refreshed 2026-12-14). Don't restate stats here; they drift. (`feedback_preflight_check`)
 - E6. **Entity:** RecruiterGTM LLC on any on-screen legal/branding.
 
 **F. Handoff**

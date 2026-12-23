@@ -12,7 +12,7 @@
 1. **Hook** -- bold stat, claim, or 2-4 word opener. Alone on its own line. Never an intro sentence.
 2. **Setup** -- 1-2 lines max. One sentence per line. White space is structural.
 3. **Body** -- problem → old way → new way, or story with real specifics (names, numbers, timelines)
-4. **CTA** -- always. Comment keyword, DM, or book a call. Point to first comment.
+4. **CTA** -- always. A DM ask, a link, or book a call. Comment keyword only when Reyhan asks for one (changed 2026-12-22: he stopped keyword posts).
 5. **Sign-off block** -- ALWAYS preceded by a `——` separator on its own line (two hyphens typed together with NO space between them, which renders as `——`), then the sign-off:
    > ——
    >
@@ -28,7 +28,7 @@
 - **No hashtags. Ever.**
 - Emojis: occasional and purposeful, never decorative
 - Bold: rarely used, only for real emphasis
-- ALL CAPS: for comment keywords only (e.g., "Comment FLYWHEEL")
+- ALL CAPS: comment keywords (only when Reyhan asks for one) and his own one-or-two-word emphasis
 
 ### Voice
 - Authoritative but not arrogant

@@ -13,7 +13,7 @@ Generate a personalized 90-Day Roadmap for every new RecruiterGTM community memb
 
 ### ⛔ STEP 0 — HARD GATE: invoke `content-os` BEFORE writing a single line (re-flagged 2026-08-22)
 
-**You may NOT draft, assemble, or edit any roadmap copy — cover, section intros, pillar headings + body, CTA callouts, milestone/next-step cells, tech-stack "why" cells, or the Skool DM — without first invoking the `content-os` skill in this session.** Drafting off the template (or "the rules are already in context") does NOT satisfy this. This is the roadmap-specific application of the CORE rule "never write copy without INVOKING the relevant writing skill" and of Rule S below.
+**You may NOT draft, assemble, or edit any roadmap copy — cover, section intros, pillar headings + body, CTA callouts, milestone/next-step cells, tech-stack "why" cells, or the delivery email — without first invoking the `content-os` skill in this session.** Drafting off the template (or "the rules are already in context") does NOT satisfy this. This is the roadmap-specific application of the CORE rule "never write copy without INVOKING the relevant writing skill" and of Rule S below.
 
 **Order of operations (non-negotiable):**
 1. Extract discovery data.
@@ -43,6 +43,8 @@ Every roadmap (discovery doc + polished HTML + community proposal 12-mo framing)
 - A5. Previously delivered roadmaps on an older order are done — do not retro-fit unless the client asks.
 
 ### B. RecruiterGTM-owned commitments (3 + 1) — locked 2026-05-29
+
+> ⚠️ **The Day numbers below are SUPERSEDED by Rule T (2026-10-05).** The commitments, the owners and the "3 on us, 1 on you" framing all still stand. The timeline is now counted from the DELIVERY DATE and printed as real dates: roadmap Day 0 · Implementation Call by Day 3 · Claude Ops Manager Day 10 · BD campaign live Day 20 (next business day). Read "Day 3" below as Day 0, "Day 10" as by Day 3, "Day 17" as Day 10, and "Day 22" as Day 20.
 Every roadmap shows the 3 things RecruiterGTM ships + the 1 thing the client books:
 
 **RecruiterGTM owns:**
@@ -86,6 +88,8 @@ Frame verbally: **"3 things on us, 1 thing on you."** No separate Day 15 BD kick
 
 ### D. Each pillar slide MUST have a "What RecruiterGTM Does Here" CTA (locked 2026-05-14)
 
+> Read with **Rule U** (2026-10-05): the callout label is prefixed with its ownership tag (On Us / On You / Shared), derived from the label in the `callout()` helper so the two cannot drift.
+
 Every pillar slide ends with a violet-bordered callout that makes the value RecruiterGTM provides crystal clear. Without these, the client reads the roadmap as "things we should do" instead of "things RecruiterGTM is going to help us do." The CTAs convert it from a plan into a partnership.
 
 **Placement:** Bottom of each pillar slide, after the existing cards. Use this HTML pattern:
@@ -117,6 +121,8 @@ Every pillar slide ends with a violet-bordered callout that makes the value Recr
 - The hours/candidates/client counts come from the discovery doc, not assumptions.
 
 ### F. Action-step label discipline — never overclaim what RecruiterGTM does (locked 2026-05-20)
+
+> Read with **Rule U** (2026-10-05): each of the three labels below carries a matching ownership tag, and the same tag language repeats on the cover, the key-dates table, the pillar grid, the milestones legend and the First 21 Days split panel.
 
 The "What RecruiterGTM Does Here" callout is ONLY for pillars where RecruiterGTM genuinely ships the work (Pillar 1 — Daniyal builds Claude, Pillar 3 — Komal launches the BD campaign). For pillars where the client owns the work, the callout label MUST change.
 
@@ -243,7 +249,7 @@ Every roadmap MUST identify 1-3 future upsell opportunities for the client and w
 - Komal (BD build): `U0BAKGNHG5S`
 - Daniyal (Claude / Ops): `U0ACA08EWRK`
 
-**Locked message template (7 lines — do NOT add, do NOT expand):**
+**Locked message template (8 lines — do NOT add, do NOT expand):**
 
 ```
 🛣️ *[CLIENT NAME IN CAPS]* — Roadmap finalized
@@ -254,7 +260,12 @@ Every roadmap MUST identify 1-3 future upsell opportunities for the client and w
 • *BD Angles:* [Playbook 1] · [Playbook 2] · [Playbook 3]
 • *Claude Skills:* [Skill 1] · [Skill 2] · [Skill 3] · [Skill 4]
 • 📁 *Drive Folder:* <https://drive.google.com/drive/folders/[FOLDER_ID]|[Client Folder Name]>
+• 📧 *Delivery email:* drafted in Gmail with Komal on cc · Implementation Call to be booked by [Day Date]
 ```
+
+The 📧 line is the update for Komal (added by Reyhan 2026-11-23, when the Skool DM became a delivery email): she knows the email is out with her on cc and when the client should be booking her call.
+
+**Posting method (Reyhan, 2026-12-22, Ghorden Belleus: "follow the normal method to msg the slack channel like we always do"):** post with the bot, never the claude.ai Slack connector. Read `SLACK_BOT_TOKEN` from `.env` and call `https://slack.com/api/chat.postMessage` with `{"channel": "C0B5AH11K8X", "text": <locked template in Slack mrkdwn as written above>}`. Keep `*bold*` and `<url|text>` exactly as in the template, no markdown conversion. Do NOT reuse `notify_slack_brief()` in `generate_batch2.py` as-is: it still tags Salar and has no 📧 line. (The 2026-11-23 Ahamed post went through `mcp__claude_ai_Slack__slack_send_message`; Reyhan rejected that route on 2026-12-22.)
 
 **Required cfg fields (add to every client config):**
 - `cfg["niche"]` → `[Niche]`
@@ -267,18 +278,17 @@ Every roadmap MUST identify 1-3 future upsell opportunities for the client and w
 
 **Why CAPS:** the client name in caps makes the message searchable in Slack ("BRIAN BENNETT" pops in channel search; "Brian Bennett" buries in the noise of normal-case messages).
 
-**Why short:** Reyhan rejected the long version (12+ lines). The locked template is 7 lines. Do not pad with "Top 2 fee roles," "Primary outreach tool," "Roadmap sent date," or any other extras. Komal + Daniyal click into the Drive folder for the full doc.
+**Why short:** Reyhan rejected the long version (12+ lines). The locked template is 8 lines. Do not pad with "Top 2 fee roles," "Primary outreach tool," "Roadmap sent date," or any other extras. Komal + Daniyal click into the Drive folder for the full doc.
 
-**How to apply (CONFIRM-THEN-SEND, never silent auto-fire):**
+**How to apply (ONE APPROVAL, then email draft + Slack together — updated 2026-11-23):**
 
-1. Build the roadmap (HTML written + copied to Drive folder + Skool DM drafted).
-2. **Render the Slack brief in chat** so Reyhan can read it before it goes anywhere. Use the locked template above with the client's actual values filled in. Show it as a code block, not a tool call.
-3. **Ask Reyhan explicitly:** *"Push this to #90-day-roadmap-notifications now?"*
-4. Wait for confirmation. Only after Reyhan replies yes / push it / send / similar affirmation, fire `chat.postMessage`.
-5. If Reyhan says no or asks for edits, revise the brief in chat and re-ask. Do NOT send a revised version without re-confirming.
-6. For batched deliveries (multiple roadmaps in one approval), space sends 60s apart so the channel doesn't get spammed all at once.
+1. Build the roadmap (HTML written + copied to Drive folder).
+2. **Show the delivery email (Step 7) AND this Slack brief in chat, in the same message**, both as code blocks with the client's real values filled in. End with one question: *"Approve the email? On your yes I'll draft it in Gmail and post the update for Komal in #90-day-roadmap-notifications."*
+3. **Reyhan's approval of the email is the approval for the Slack post too.** On yes / approved / looks good / go, run both in the same response, with no second question: the Gmail draft (Step 7) and the Slack post to `C0B5AH11K8X` via `mcp__claude_ai_Slack__slack_send_message`. Return both links.
+4. If Reyhan edits either one, revise it in chat and re-show both. Nothing reaches Gmail or Slack before he approves.
+5. For batched deliveries (multiple roadmaps in one approval), space Slack sends 60s apart so the channel doesn't get spammed all at once.
 
-**HARD rule — never auto-fire.** The Slack post is a public-team-visible action; treat it as risky per the executing-actions-with-care defaults. Reyhan approves each one.
+**HARD rule — never auto-fire.** The Slack post is a public-team-visible action. It only goes out on Reyhan's approval of that client's delivery email, never on roadmap generation alone.
 
 **Reference implementation:**
 - `projects/roadmap-build-2026-05-20/send_slack_notifications.py` — one-off Python script that loops a hard-coded client list. Use when Reyhan has approved multiple at once.
@@ -349,7 +359,7 @@ For multi-country clients, use the country with the most placement volume. Pull 
 
 ### N. Never use "ship / ships / shipped / shipping" — locked 2026-06-07
 
-**Hard rule:** ban the verb "ship" and all its inflections from every roadmap (HTML, PDF, Skool DM, Slack brief). Use **deliver** (for finished artifacts), **build** (for in-progress construction), **launch** or **push live** (for go-live moments).
+**Hard rule:** ban the verb "ship" and all its inflections from every roadmap (HTML, PDF, delivery email, Slack brief). Use **deliver** (for finished artifacts), **build** (for in-progress construction), **launch** or **push live** (for go-live moments).
 
 **Why locked:** Reyhan flagged 2026-06-07 that AI writing leans on "we'll ship this", "Daniyal ships X" — it reads as Silicon-Valley-LLM diction and undermines the human-first brand. Humans don't say it.
 
@@ -370,8 +380,9 @@ For multi-country clients, use the country with the most placement volume. Pull 
 - **Prefer adjacency first:** the strongest alternate is usually a niche-of-niche or cross-border pivot off the client's EXISTING candidate pool / expertise (e.g. Cristian Tuica = Romanian medical → "Cross-Border Medical: Romanian doctors & nurses placed into Western Europe" where salaries/fees are 2-3× — fixes the exact dimension dragging the score). The second alternate can be the geography's strongest unrelated sector (e.g. Romania → IT/Software).
 - Cite real sources per alternate (same honesty rules as Rule M — never invent numbers; cite URLs).
 - Add a **"How to read this"** callout making clear the client does NOT have to move — the 90-day build that follows is still scoped to their current niche, and the same engine (Claude + playbooks + content) ports across if they want to pivot. They raise it on the kickoff call.
-- **Renumber all downstream section labels + footer page numbers** after insertion (the page becomes the new slide 03; everything below shifts +1). Update the Skool DM's "Slide N" onboarding-timeline reference accordingly.
+- **Renumber all downstream section labels + footer page numbers** after insertion (the page becomes the new slide 03; everything below shifts +1). 
 - Layout: 2-column `card-grid grid-2`, each card = niche name + large composite score + the 4 dimension scores + a "Why it's stronger" line. Reference build: `~/Desktop/90 Day Roadmaps/cristian-tuica-90day-roadmap.html` (section 03).
+- **O-exception (Reyhan, 2026-11-23, Ahamed Wadood):** if the client is already testing an alternative niche, do NOT add the page. Name that niche on the Niche Strength score card and carry it in the plan instead (Ahamed: fintech perm, his 2nd campaign). Reyhan: *"He already is testing fintech as his alternative niche."*
 
 ### P. Cover title is ALWAYS the consistent heading — never a bespoke creative title (locked 2026-06-23)
 
@@ -386,22 +397,22 @@ For multi-country clients, use the country with the most placement volume. Pull 
 
 ### Q. The Day 10 call is the "Implementation Call" — never "onboarding call" (locked 2026-07-02)
 
-**Hard rule:** the single Day 10 client-booked call is called the **Implementation Call** everywhere — roadmap HTML (key dates, 21-day timeline, buttons), Skool DM, and Slack brief. Never "onboarding call" or "kick-off call."
+**Hard rule:** the single Day 10 client-booked call is called the **Implementation Call** everywhere — roadmap HTML (key dates, 21-day timeline, buttons), delivery email, and Slack brief. Never "onboarding call" or "kick-off call."
 
 - Same call, same purpose: Komal + Daniyal on one 30-min call collecting ICP / signals / copy + stack / content / Claude context. Only the label changes.
-- The Calendly URL slug (`recruitergtm-onboarding-call`) can stay as-is — only the visible label reads "Implementation Call."
+- **Booking link (updated 2026-11-23): Komal's Pulse page `https://www.recruitergtm.io/book/komal/road-map-build-out`.** Calendly is retired for Komal and Daniyal (Reyhan: they use the Pulse booking links). Daniyal's Claude setup link is `https://www.recruitergtm.io/book/daniyal/claude-dfy-onboarding-call`. Single source for both: `memory/wiki/references/reference_onboarding_links.md`.
 - Applies retroactively to the wording in Rule B and the "21-Day Onboarding Timeline" section below: read every "onboarding call" there as "Implementation Call."
 
 **Why locked:** Reyhan flagged 2026-07-02 — "onboarding call" reads passive/admin; "Implementation Call" signals the build starts.
 
 ### R. Email infrastructure + Instantly code (locked 2026-08-06)
 
-- **Always recommend [Zapmail](https://zapmail.ai/?via=obl) for sending domains + mailboxes** whenever the tech stack adds or keeps a cold-email sender (Instantly etc.) — dedicated infrastructure so cold email never runs on the client's main domain. Verified price 2026-08-06: Starter $39/mo for 10 Google mailboxes (from $2.50/mailbox at higher tiers) — re-verify on zapmail.ai if quoting other tiers.
+- **Always recommend [Warm Inboxes](https://warminboxes.com/) for sending domains + mailboxes** whenever the tech stack adds or keeps a cold-email sender (Instantly etc.) — dedicated infrastructure so cold email never runs on the client's main domain. New default vendor as of 2026-08-31, superseding Zapmail/Premium Inboxes. ⚠️ **Affiliate/partner link not yet set up** — use the plain `warminboxes.com` URL until the partner link is live. **Price not yet verified — do NOT quote a $/mo figure for Warm Inboxes in any deck until confirmed** (per the never-invent-tool-prices rule); leave the cost cell "pending" and ask Reyhan. Prior vendors (Zapmail $39/10 Google mailboxes; Premium Inboxes ~$35/10 inboxes) stay documented in `reference_tools_audit_decisions.md` as fallbacks.
 - **The Instantly discount code `31AV2` is RETIRED (Reyhan, 2026-08-06).** Link the Instantly affiliate URL (https://instantly.ai/?via=obl) with NO code. Master list updated in `memory/wiki/references/reference_affiliate_links.md`.
 
 ### S. All roadmap copy runs through the ContentOS writing skill (locked 2026-08-17 · re-flagged + upgraded to STEP 0 HARD GATE 2026-08-22 — see top of Locked Rules)
 
-**Hard rule:** every roadmap's copy — cover intro, section intros, pillar headings + body, CTA callouts, milestone/next-step cells, the Skool DM — is written through the **`content-os` writing skill** (its Sections A–M taste rules + the copy-engine loop + humanizer), not free-drafted off the template. Invoke `content-os` before writing/finalizing roadmap copy. This is the roadmap-specific application of the CORE rule "never write copy without invoking the relevant writing skill."
+**Hard rule:** every roadmap's copy — cover intro, section intros, pillar headings + body, CTA callouts, milestone/next-step cells, the delivery email — is written through the **`content-os` writing skill** (its Sections A–M taste rules + the copy-engine loop + humanizer), not free-drafted off the template. Invoke `content-os` before writing/finalizing roadmap copy. This is the roadmap-specific application of the CORE rule "never write copy without invoking the relevant writing skill."
 
 **Two things this specifically kills:**
 - **Vague / tool-anthropomorphizing headings.** Reyhan flagged 2026-08-17 that Tracy Nini's Pillar 4 heading read "Loxo, working even harder" — it means nothing. State the plain point: what the pillar actually does ("Loxo as your single source of truth"). Every `<h2>` must say something concrete a client can picture, never a creative filler phrase.
@@ -415,6 +426,60 @@ grep -niE "\bship[a-z]*" <file>                                            # Rul
 False positives to leave: "relationship/leadership/partnership" (won't match `\bship`), Loxo "seats" (software licenses), literal road/traffic uses. Replace every real hit before the roadmap ships— er, before the roadmap is delivered.
 
 **Why locked:** Reyhan flagged 2026-08-17 on Tracy Nini's roadmap that "Loxo, working even harder" was meaningless and told me to run all roadmaps through the ContentOS writing skill. The first pass had used "lane" 15 times plus "leverage" and "pivot" — all on the ContentOS banned list — because the copy was drafted straight off the template instead of through `content-os`.
+
+
+### T. The timeline is anchored to the DELIVERY DATE, in real dates (locked 2026-10-05)
+
+**Hard rule:** every milestone in a roadmap is expressed as a **real calendar date counted from the day the roadmap is delivered**, never as a "Day N" counted from a notional sign-up. Day 0 is the day the deck goes to the client.
+
+**The locked offsets:**
+
+| Milestone | Offset from delivery | Owner |
+|---|---|---|
+| 90-Day Roadmap delivered | **Day 0 — today** | RecruiterGTM |
+| Implementation Call booked + attended | **by Day 3** | **Client** (the one thing on them) |
+| Custom Claude Ops Manager delivered | **Day 10** | RecruiterGTM (Daniyal) |
+| 1st intent-based BD campaign live | **Day 20**, nudged to the next business day | RecruiterGTM (Komal) |
+| Day 30 / 60 / 90 milestones | Day 30 / 60 / 90 from delivery | mixed |
+
+- **T1. Print the date, not the day number.** `Thu 15 Oct`, not `Day 17`. Key-dates table, the 21-day timeline slide, every pillar callout, the Next Steps "Due" column, and the Day 30/60/90 table (day number as the row label with the real date under it). The only surviving bare "Day N" uses are the milestone row labels (Day 30 / 60 / 90) and the heading "Day 30 / 60 / 90 at a Glance".
+- **T2. Never start a campaign at a weekend.** If Day 20 falls on a Saturday or Sunday, move the BD launch to the next business day and use that date everywhere. Outbound sequences do not start on a Sunday.
+- **T3. The Implementation Call moves to the FRONT.** Under the old Day-10 scaffold the client booked the call at Day 10 and the builds followed. With Claude at Day 10 the call has to happen by Day 3, because both builds start from it. Say so in the deck: *"Book this one first, because both builds start from it."*
+- **T4. Compute the dates, never hand-type them.** The generator carries a `DELIVERED = date(Y, M, D)` constant plus an `fd(offset)` helper, and every date in the deck renders from it. Hand-typed dates drift the moment delivery slips by a day. Sort the Next Steps table on the integer offset, not on a regex over "Day N" (Rule K still applies, now keyed on the offset).
+- **T5. Re-point the Weekly Q&A calendar buttons** (Step 7) at the first Wednesday AFTER the delivery date, and check whether the UK is on GMT or BST for that date before writing the UTC stamp. UK clocks change the last Sunday in October.
+- **T6. Say "today" on the cover and the first slide.** The roadmap is delivered the day it is sent; the deck should read as though the client is holding it on Day 0, because they are.
+
+**Why locked:** Reyhan flagged 2026-10-05 on Jodi Mayer's roadmap — he was delivering it roughly 10 days after she had joined, so the old Day 3 / Day 10 / Day 17 / Day 22 scaffold was already a fiction before she opened the file. His instruction: *"I am delivering this roadmap today... we need to change the timeline a little bit and start from today's date. Claude Ops Manager will now take 10 days from today and BD Campaign will take another 10. Make sure we set timelines like this going forward."* Real dates also kill the ambiguity of whether "Day 10" counts from signing, from payment, or from the roadmap.
+
+**Supersedes:** the Day 3 / Day 10 / Day 17 / Day 22 numbering in **Rule B** and in the **21-Day Onboarding Timeline** section below. The *structure* those rules lock is unchanged and still binding — 3 things on us, 1 thing on you · a single client-booked Implementation Call · Claude Ops Manager and the BD campaign as the two RecruiterGTM deliverables · the Day 0 roadmap IS the tech benchmarking artifact. Only the labels become dates and the gaps become 0 / 3 / 10 / 20.
+
+
+### U. Ownership is labelled on EVERY slide, in one consistent language (locked 2026-10-05)
+
+**Hard rule:** "three things on us, one thing on you" is the spine of the engagement, so it cannot live in a single sentence on the First 21 Days slide. Every slide that describes work states **who does it**, using one tag language reused unchanged across the whole deck.
+
+**The three tags. Never invent a fourth, never reword them:**
+
+| Tag | Colour token | Means |
+|---|---|---|
+| **On Us** | violet (`--violet-bright`) | RecruiterGTM delivers it. Named person, dated. |
+| **On You** | amber (`--swap`) | The client owns it end to end. We supply templates, they do the work. |
+| **Shared** | green (`--keep`) | We provide an asset, they execute. Pillar 5 content is the standard case. |
+
+**Where the tags are mandatory:**
+
+- **U1. Cover** — one line naming the split ("Three of the four milestones ahead are ours to deliver. The fourth is the one call you book.").
+- **U2. Key Dates table (slide 01)** — the right-hand column is the OWNER tag, not a type word. "On Us" / "On You" / "Shared" replaces Delivered/Build/Launch/Milestone/Ongoing, and the table head says so: "Key Dates at a Glance · Who Owns Each One".
+- **U3. Pillar overview grid** — every one of the 5 pillar cards carries an owner badge under its description. Standard mapping: P1 Productization On You · P2 AI Layer On Us · P3 Outbound On Us · P4 ATS On You · P5 Content Shared.
+- **U4. "How to Read the Pillars" card** — a three-row legend spelling out which pillars are On Us, On You and Shared, with the reason.
+- **U5. Every pillar callout** — the Rule D/F label is PREFIXED with its matching tag. Derive the badge from the label in the `callout()` helper so the two can never drift: "What RecruiterGTM Does Here" → On Us, "Your Action Step" → On You, "We Provide / Your Action" → Shared. Callouts that are not about ownership (e.g. the Rule O "How to Read This") get no badge.
+- **U6. Day 30/60/90 milestones table** — a legend under the table mapping each pillar column to its owner, because the table itself has no owner column.
+- **U7. Next Steps table** — keeps its Owner column (Client / RecruiterGTM) plus the violet `[RecruiterGTM delivers]` markers from Rule I.
+- **U8. The First 21 Days slide carries the canonical statement as a TWO-PANEL SPLIT, never a run-on sentence.** Left panel "Three Things on Us" with the three items numbered 1/2/3, each with its own date and one line of detail. Right panel "One Thing on You" with the single call, its deadline, and why it gates everything. Any note about who else may attend goes at the foot of the right panel.
+
+**Why locked:** Reyhan flagged 2026-10-05 on Jodi Mayer's roadmap. The split was technically present but compressed into one dense line of middot-separated clauses at the bottom of slide 13 — "On us: this Roadmap today, which is the tech benchmarking · Thu 15 Oct Claude Ops Manager and website mock · Mon 26 Oct BD campaign live. On you: the single Implementation Call, booked by Thu 8 Oct." His verdict: *"This needs to be more clearly defined throughout the roadmap."* A client reading any single slide should know who is doing the work on it without turning back to slide 13.
+
+**The failure this prevents:** a roadmap that reads as a punch-list of client homework (the Rule I problem) or, in the opposite direction, as a promise that RecruiterGTM does everything. Both kill trust on the first read. Labelled ownership on every slide makes the deal legible at a glance.
 
 ---
 
@@ -867,7 +932,9 @@ This is how the skill compounds knowledge — never guess, always learn.
 
 ---
 
-## HARD RULE — 21-Day Onboarding Timeline (mandatory in every roadmap)
+## HARD RULE — Onboarding Timeline (mandatory in every roadmap)
+
+> ⚠️ **Day numbers in this section are SUPERSEDED by Rule T (2026-10-05)** — the timeline is anchored to the delivery date and printed as real calendar dates (Day 0 roadmap · Implementation Call by Day 3 · Claude Ops Manager Day 10 · BD campaign live Day 20, moved off a weekend). Everything else here — the four milestones, the single client-booked call, the two RecruiterGTM deliverables, the links, and "the Day 0 Roadmap IS the Tech Benchmarking + Systems Roadmap" — is unchanged and still binding.
 
 Every polished roadmap MUST include the 21-day onboarding slide that mirrors what we commit to in our proposals. Four milestones on a horizontal timeline:
 
@@ -877,7 +944,7 @@ This document. Client reviews and confirms alignment.
 **Day 10 — RecruiterGTM Onboarding Call (client books)** *(combined Komal + Daniyal session — locked 2026-05-25)*
 Client must:
 1. Fill the pre-call form: https://qecqr7a7us.zite.so/
-2. Book the **combined onboarding call** with Komal (Head of Fulfilment) + Daniyal (Ops Manager): https://calendly.com/d/ct6h-hrd-cdk/recruitergtm-onboarding-call
+2. Book the **Implementation Call** on Komal's Pulse page: https://www.recruitergtm.io/book/komal/road-map-build-out (Calendly retired 2026-11-23). Daniyal's Claude setup session books on his Pulse page: https://www.recruitergtm.io/book/daniyal/claude-dfy-onboarding-call
 
 One call, both leads on it. Komal collects ICP, target signals, and copy direction for the BD campaign. Daniyal collects stack, content themes, and Claude Ops Manager context. Both **initiate their builds after this single call** — the client does NOT need to build anything live. This saves Komal and Daniyal each a 30-min slot per client.
 
@@ -889,7 +956,7 @@ Komal pushes list, copy, and sequence live on the client's tools 12 days after t
 
 **The Day 3 Roadmap IS the Tech Benchmarking + Systems Roadmap.** Do not list a separate Day 21 deliverable. The 90-Day Roadmap document delivered on Day 3 already contains the full keep / swap / drop / add audit + 90-day systems migration plan.
 
-**Frame it as "3 things on us, 1 thing on you" in every roadmap and Skool DM:**
+**Frame it as "3 things on us, 1 thing on you" in every roadmap (the delivery email keeps to its two asks, see Step 7):**
 - On us: Day 3 Roadmap (= Tech Benchmarking) · Day 17 Claude Ops Manager · Day 22 BD Campaign launched
 - On client: Day 10 combined onboarding call (Komal + Daniyal)
 
@@ -898,7 +965,7 @@ Komal pushes list, copy, and sequence live on the client's tools 12 days after t
 **Slide implementation (HTML):**
 - 4 violet circles in a horizontal row, each with the day number (Day 3, Day 10, Day 17, Day 22)
 - Below each circle: milestone title + 1-2 line description
-- For Day 10: include both the form link and the combined onboarding Calendly link as visible buttons. **Single Calendly button** — not two separate ones. Label it "Book onboarding call".
+- For the Implementation Call: include the form link and Komal's Pulse booking link as visible buttons, labelled "Book Implementation Call". Daniyal's Pulse link goes on the Get Started slide ("Book your 30-minute setup with Daniyal").
 - Same styling as the existing community onboarding timeline in `tom-wood-jon-humphries-proposal.html`
 
 Cross-reference: `reference_onboarding_links.md` (verify URLs are still live before every roadmap build).
@@ -913,60 +980,56 @@ The Drive folder names typically use the client's full name (e.g. `Trent Tate`, 
 
 ---
 
-## Step 7: Draft the Skool Delivery Message
+## Step 7: Draft the Delivery Email (replaces the Skool DM — locked 2026-11-23)
 
-Every roadmap generation MUST end with a paste-ready Skool DM that Reyhan can send the client. The message accompanies the HTML (which Reyhan attaches manually or shares via Drive link).
+> **Changed by Reyhan 2026-11-23 (Ahamed Wadood):** *"Can we draft an email going forward instead of Skool DM and cc komal in these asking clients to review their 90 day roadmap and book their call with Komal as the first step. You need a 2 liner in the start that we have completed the niche research, tech audit and the full roadmap file for you."* The Skool DM is retired as the delivery message.
 
-**Template — adapt the 3 numbered lines per client:**
+Every roadmap run ends with a delivery EMAIL to the client, **cc Komal (`komal@recruitergtm.com`)**. Invoke `email-writer` (mandatory for any client email) and `subject-lines` before writing it, then run the three email checkers (`banned_terms_check.py`, `check_ai_signs.py`, `hollow_line_check.py`).
+
+**Approval flow (locked 2026-11-23, Reyhan: *"once I approve it should be drafted in gmail and an update sent in Slack also for Komal"*):**
+
+1. **Show first.** Put the email (To, Cc, Subject, Body) and the Rule L Slack brief in chat in the same message, then ask once: *"Approve the email? On your yes I'll draft it in Gmail and post the update for Komal in #90-day-roadmap-notifications."*
+2. **On approval, do both in one response, no second question:**
+   - **Gmail draft** via `mcp__claude_ai_Gmail__create_draft`: `to` = client, `cc` = `["komal@recruitergtm.com"]`, `subject`, plain-text `body`, plus `htmlBody` in the CORE spacing format (one `<div>` per paragraph, `<div><br /></div>` between paragraphs, sign-off as `<div>Best,</div><div>Reyhan</div>`). Return the draft's `viewUrl`.
+   - **Slack update for Komal:** post the Rule L brief, including its 📧 delivery-email line, to `C0B5AH11K8X`. Return the message link.
+3. **Never send the email.** It stays a draft. Tell Reyhan to drag in the HTML from `~/Desktop/90 Day Roadmaps/[slug]-90day-roadmap.html` before he sends. The Gmail tool takes attachments only as inline base64, and the ~80KB deck is too heavy to pass that way on every run.
+4. **Edits instead of approval:** revise in chat, re-show both, wait again. Nothing reaches Gmail or Slack before he approves.
+
+This standing instruction is the explicit ask that email-writer B0 and the CORE "email responses go in chat" rule require. For roadmap delivery emails only, Reyhan's approval means "create the Gmail draft".
+
+**To:** client email (from Attio / the agreement) · **Cc:** komal@recruitergtm.com
+**Subject:** `{Company} 90-Day Roadmap - Book Your Call by {Day}`. The day must match the booking line in the body (subject-lines B7).
+
+**Template (reference send: Ahamed Wadood, 2026-11-23):**
 
 ```
 Hey [First Name],
 
-Your 90-Day Roadmap is attached. Download the HTML file and open it in any browser — it's a styled deck, not a Google Doc.
+We have completed the niche research, the tech audit and your full 90-Day Roadmap file. Please find it attached. Download the HTML file and open it in any browser. It's a styled deck, so it won't open as a Google Doc.
 
-Quick rundown:
-1️⃣ [Top focus / decision — pulled from Pillar 1 or Primary Objective — ONE LINE]
-2️⃣ [Tech stack / outbound highlight — biggest tangible change — ONE LINE]
-3️⃣ [Niche-specific deliverable — playbooks, content angle, network unlock — ONE LINE]
+Your first step is the Implementation Call with Komal, who I've copied here. Fill in the short pre-call form, then book a slot by [Day Date = delivery + 3, Rule T], since the Claude build and your first campaign both start from that call.
 
-Combined onboarding call with Komal and Daniyal on Slide [N].
+[Optional, only when the plan sequences niches or offers: one line of Reyhan's position, e.g. "We're proposing that we build this for your main niche first and once that is done right, we can also repeat the exercise for Fintech."]
+
+Pre-call form: https://qecqr7a7us.zite.so/
+Book the call: https://www.recruitergtm.io/book/komal/road-map-build-out
 
 Have a read and lmk if you have any questions on the next steps.
 
+Best,
 Reyhan
 ```
 
-**Locked opener (2026-05-21):** every DM starts with exactly *"Your 90-Day Roadmap is attached. Download the HTML file and open it in any browser — it's a styled deck, not a Google Doc."* This prevents the "I can't see it" follow-up.
-
-**"Updated" wording — locked 2026-05-23:** only use "Updated roadmap attached…" if Reyhan has actually sent the prior version to the client. If you're drafting the first DM (even after multiple internal revisions of the doc), use the standard opener. If unsure, ask Reyhan whether he's sent the prior version before drafting.
-
-**Rules for the message:**
-- Slide [N] = the 21-Day Onboarding slide number in the final HTML. Verify by counting before sending.
-- NEVER paste the combined onboarding Calendly link into the message body — it lives in the roadmap on Slide [N].
-- Max 1 em dash in the entire message.
-- For multi-founder accounts (e.g. Tom + Jon), address the lead contact and reference the partner: *"Built it for you and Tom — every section is shaped around what you both said."*
-- **HARD LIMIT — 12 lines or fewer, no exceptions. Don't restate the call. Don't pre-explain the bullets. The roadmap doc itself does the explaining.** (Locked 2026-05-21.)
-- **HARD LIMIT — each numbered bullet (1️⃣ 2️⃣ 3️⃣) is ONE LINE only.** No multi-sentence bullets, no semicolon-stacking three thoughts into one bullet. If a bullet needs more than one line, it doesn't belong in the DM — it belongs in the roadmap. (Locked 2026-05-21.)
-- **No pre-bullet context paragraph** beyond the 1-line "Your 90-Day Roadmap is attached" (or "Updated roadmap attached" for corrections). If you wrote 3+ sentences before "Quick rundown:", delete them.
-- **Update / correction DMs** use the same shape: one short opener line (1 sentence flagging what changed) + same 3 one-line bullets + same closing. Never long-form-explain a correction.
-- No hashtags, no salesy phrasing.
-- **MANDATORY closing line (locked 2026-05-14):** the final line before "Reyhan" sign-off must always be: *"Have a read and lmk if you have any questions on the next steps."* No variations. No "flag anything that feels off" or similar. Locked verbatim.
-
-**Final-pass check before submitting any DM:**
-1. Count total lines (including blank lines + bullets + closing). Must be ≤ 12.
-2. Each numbered bullet — is it one line? If wrap, rewrite shorter.
-3. Did you add any context paragraph before "Quick rundown:" beyond the 1-line opener? Delete it.
-4. Closing line verbatim? "Have a read and lmk if you have any questions on the next steps."
-
-If any of these fail, rewrite before sending.
-
-**Variant — opening line for multi-founder:**
-> "Your 90-Day Roadmap is attached. Built it for you and [Partner] — every section is shaped around what you both said on the calls."
-
-**Reference files (confirmed working roadmaps):**
-- Kylie Larwood: `~/Desktop/proposals/kylie-larwood-90day-roadmap.html`
-- Julie Conti: `~/Desktop/proposals/julie-conti-90day-roadmap.html`
-- John Bult: `~/Desktop/proposals/john-bult-90day-roadmap.html`
+**Locked rules for the email:**
+- **The opener is mandatory and fixed (Reyhan's own edit of the first send, Ahamed Wadood 2026-11-23):** "We have completed the niche research, the tech audit and your full 90-Day Roadmap file. Please find it attached." with the download instructions in the same paragraph. He cut the personal line from the draft, so do not add one.
+- **Optional sequencing line:** when the roadmap runs one niche or offer before another, one line stating Reyhan's position on the order sits after the booking paragraph. Only write it when he has stated that position (email-writer A0).
+- **The ask is exactly two things:** review the roadmap, and book the Implementation Call with Komal as the first step. No 3-bullet rundown, no tool purchase list; the deck does the explaining.
+- **The booking links go IN the email.** Booking is the first step, so the pre-call form and Komal's Pulse booking link sit in the body. This reverses the old Skool-DM rule that kept the booking link out of the message. Never use a Calendly link: Komal and Daniyal book through Pulse (Reyhan, 2026-11-23).
+- **The booking deadline is a real date** (delivery date + 3 days, Rule T) and matches the subject.
+- Closing line stays verbatim: *"Have a read and lmk if you have any questions on the next steps."* Then the two-line `Best,` / `Reyhan` sign-off (CORE email spacing rule).
+- Zero em dashes by default (max 1). No banned phrases. Blank line between every paragraph.
+- **"Updated" wording:** only say the roadmap is updated if Reyhan has actually sent the prior version to the client. If unsure, ask.
+- **Multi-founder accounts:** both partners in To ("Hey Tom and Jon,"), Komal stays in Cc.
 
 ---
 
@@ -979,7 +1042,7 @@ If any of these fail, rewrite before sending.
 5. **Always include the DFY Sprint table** if client is on a managed service (Premium, VIP, or retainer). Omit if they're Standard tier (self-serve with community support).
 6. **Milestones table is standard but adjustable.** The Day 30/60/90 structure stays. Specifics change per client.
 7. **Save the final HTML to BOTH locations on every run.** Desktop working copy AND `RecruiterGTM/CLIENTS/RecruiterGTM Clients/[Client Folder]/`. Confirm the folder exists with `ls` before copying — never invent the path.
-8. **Always draft the Skool delivery message at the end of the run.** Use the template in Step 7. Reference the correct 21-Day Onboarding slide number. Never paste the combined onboarding Calendly link into the message body.
+8. **Always draft the delivery EMAIL at the end of the run (cc Komal), in chat, with the Rule L Slack brief beside it.** Use the template in Step 7. The Skool DM is retired (Reyhan, 2026-11-23). On Reyhan's approval: Gmail draft created + Slack update posted for Komal, in one pass. Never send the email.
 9. **After generating, offer to create the Discovery Doc as a Google Doc** in the client's folder.
 
 ---

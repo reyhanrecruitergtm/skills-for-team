@@ -15,7 +15,7 @@ The reusable cold copy framework for pitching the RecruiterGTM community, built 
 
 ## Rules baked in (copy-engine)
 One idea per message · signal-led line 1 · binary yes/no ask · CTC not CTA (msg 1 = interest check, call ask comes later) · real proof only (no "200 companies") · em dashes default 0 · banned phrases barred ("quick one", "no pressure either way", "seat", etc.) · 50–90 words email · one sentence per line · British/neutral English · score 85+ before send.
-**Proof = verified numbers only.** Use 50+ OutboundOS deployments · 200+ GTME placements (98% still in role at 18 mo) · 650+ agencies audited. PENDING verification (do NOT use until Reyhan confirms): "70+ agencies," "€38,500," "2M impressions."
+**Proof = verified numbers only.** Use 50+ OutboundOS deployments · 200+ GTME placements (98% still in role at 18 mo) · **50+ offshore recruiters placed (Talent angle, verified 2026-09-05)** · 650+ agencies audited. PENDING verification (do NOT use until Reyhan confirms): "70+ agencies," "€38,500," "2M impressions."
 
 ---
 
@@ -159,50 +159,105 @@ Reyhan chose **Variation 2 (Build/Feedback)** + **Variation 3 (Proof/Teardown)**
 > Best,
 > Reyhan
 
-### PLAY 3 — SaaS One-Stop-Shop ✅ LIVE
+### PLAY 3 → SaaS / One-Stop-Shop **(MAIN ANGLE — updated 2026-09-08)** ✅ LIVE
+Correlation folded in as a FEATURE (Correlation campaign 552884 paused). Beta framing + book-a-call + free tech-stack audit. Proof = "fastest-growing community for recruitment agency owners" (owner-confirmed). Replies → Noroze. Subject `Exclusive Invite`. Name: {{first}} in LI Msg1 + Email 1/2 only. Merge: {{niche}} + {{leaders}}. Through copy-engine + humanizer + 2 QC gates (90/100).
+
 **LinkedIn** — blank connect, then:
 - Message 1 (after accept):
-> Hey {{first}}, thanks for connecting.
-> Most solo and small {{niche}} recruiters I speak to run their whole day across five or six tools, one for sourcing, one for outreach, a spreadsheet, an ATS, something for content.
-> I'm building one place that does all of it, sourcing, outreach, pipeline, content and your ATS, built on the RecruiterGTM framework so it gives each recruiter a tailored experience based on their niche and business priorities.
-> That's why I'm testing it with a few {{niche}} recruiters at the MVP stage. Would you be open to being one of our beta users and helping shape it?
-- Message 2:
-> {{first}}, running the day across five or six tools is the tax every solo recruiter pays. Want a quick look at how this pulls sourcing, outreach and your ATS into one place?
+> Thanks for connecting {{first}}.
+> Most {{niche}} recruiters I speak to run their day across five or six tools that don't talk to each other. We're building one place that does the lot, sourcing, outreach, pipeline, content and your ATS, with a Claude engine that quietly matches your best candidates to live roles in the background.
+> We run the fastest-growing community for recruitment agency owners, and I'm opening this to a small group of them as beta users. Open to a look?
+- Message 2 (no first name):
+> The part founders don't expect is the candidate-correlation engine, your best candidates matched to live roles every day without you touching it. Happy to run a free audit of your current stack and show you where the one-place version saves the most time. Worth a call?
 
 **Email** — subject `Exclusive Invite` (FIXED — no merge field):
 - Email 1:
 > Hey {{first}},
 >
-> Found you while looking for recruitment leaders in {{niche}}.
+> Found you while looking for {{leaders}}.
 >
-> Most solo and small {{niche}} recruiters I speak to run their whole day across five or six tools, one for sourcing, one for outreach, a spreadsheet, an ATS, something for content.
+> Most {{niche}} recruiters run their day across five or six tools that don't talk to each other. We're building one place that does the lot, sourcing, outreach, pipeline, content and your ATS, with a Claude engine that quietly matches your best candidates to live roles in the background.
 >
-> I'm building one place that does all of it, sourcing, outreach, pipeline, content and your ATS, built on the RecruiterGTM framework so it gives each recruiter a tailored experience based on their niche and business priorities.
+> We run the fastest-growing community for recruitment agency owners, and I'm opening this to a small group of them as beta users.
 >
-> No one's built the whole recruiting stack into one place before, and it only works if it's shaped by recruiters actually doing the work.
->
-> That's why I'm running it past a few {{niche}} recruiters at the MVP stage. Open to being one of our beta users and helping shape it?
+> Open to a look?
 >
 > Best,
 > Reyhan
 - Email 2:
 > Hey {{first}},
 >
-> No recruiter should run their day across six tabs that don't talk to each other.
+> The part founders don't expect is the candidate-correlation engine, your best candidates matched to live roles every day, surfacing the ones you'd otherwise miss.
 >
-> Want a 2-min walkthrough of it pulling sourcing, outreach and your ATS into one place? You'll see the whole day run from a single view.
+> Happy to jump on a call, run a free audit of your stack, and show you where the one-place version saves the most time. Worth a call?
 >
 > Best,
 > Reyhan
-- Email 3:
+- Email 3 (value-give breakup — no first name):
+> Hey,
+>
+> I'll leave it here for now.
+>
+> If you want to dig into recruitment systems on your own, it's all free on my YouTube (youtube.com/@theopsagent), and our community's over at skool.com/recruitergtm.
+>
+> And if you ever want to brainstorm how to make your agency run leaner, just message me.
+>
+> Best,
+> Reyhan
+
+---
+
+# TALENT ANGLE — Bucket A: Offshore Recruiters (LOCKED 2026-09-08)
+
+RecruiterGTM's own Talent-division outbound. **v1 = Offshore Recruiters → recruitment agencies only** (Bucket B/GTME deferred until a GTME testimonial video exists). Sender = **Reyhan** (LinkedIn account 13334, shared/throttled with the SaaS + Claude Code angles); **replies → Noroze**. Value-first: Msg 1 offers 2 sample intro videos + comp before a call (hot-list must be ready — C4/CORE). Offer detail held for the call: **$3k flat placement fee, community-gated ($2,000/yr or $500/mo DIY), replacement guarantee, 3-month in-team ramp.** Fixed subject: **`another recruiter`**. Name usage: `{{first}}` in LI Msg1 + Email 1/2 only (not LI Msg2 or Email 3). Custom fields: `{{niche}}` (raw specialism, fallback "recruitment") + `{{leaders}}` ("recruitment leaders in {niche}" / "recruitment leaders"). Proof video (Shana Marr, Atlanta-based legal recruiter, team of 4): `https://www.tella.tv/video/vid_cmlavq28400hd04i6cn2b6qf6/view`. Through copy-engine + humanizer + 2 QC gates (Bucket A ~90/100).
+
+**LinkedIn (HeyReach)** — blank connect, then:
+- Message 1 (after accept):
+> Thanks for connecting {{first}}.
+> We place offshore recruiters with {{niche}} agencies, and it's a different thing from the task-taking sourcing VAs most recruiters hire. We upskill them on the latest recruitment tools and support their ramp-up inside your team for 3 months.
+> If you're planning to build capacity, we can brainstorm on a short call. Before that I can send 2 sample intro videos from our current candidate hot list, with what each is looking for. I'm big on showing value before founders commit to anything.
+- Message 2 (~4 days, no reply — no first name):
+> Shana Marr, an Atlanta-based legal recruiter, now runs a team of 4 offshore recruiters she built with us. Here's her telling it: https://www.tella.tv/video/vid_cmlavq28400hd04i6cn2b6qf6/view
+> If you're weighing up building capacity, want me to send 2 sample intro videos before a call?
+
+**Email (Instantly)** — subject `another recruiter` (FIXED):
+- Email 1:
 > Hey {{first}},
 >
-> Last note from me on this.
+> Found you while looking for {{leaders}}.
 >
-> Beta spots are limited and I'd rather one go to someone running a real book who'll help shape it. When you want to see the one-place version, I'll send it over.
+> We place offshore recruiters with {{niche}} agencies, and it's a different thing from the task-taking sourcing VAs most recruiters hire. We upskill them on the latest recruitment tools and support their ramp-up inside your team for 3 months.
+>
+> If you're planning to build capacity, we can brainstorm on a short call. Before that I can send 2 sample intro videos from our current candidate hot list, with what each is looking for.
+>
+> I'm big on showing value before founders commit to anything.
 >
 > Best,
 > Reyhan
+- Email 2:
+> Hey {{first}},
+>
+> Adding capacity usually means a slow, risky hire. It doesn't have to.
+>
+> Shana Marr, an Atlanta-based legal recruiter, now runs a team of 4 offshore recruiters she built with us. She tells it better than I can: https://www.tella.tv/video/vid_cmlavq28400hd04i6cn2b6qf6/view
+>
+> If you're weighing up building capacity, want me to send 2 sample intro videos before a call?
+>
+> Best,
+> Reyhan
+- Email 3 (value-give breakup — no first name):
+> Hey,
+>
+> I'll leave it here for now.
+>
+> If you want to dig into recruitment systems on your own, it's all free on my YouTube (youtube.com/@theopsagent) and in our community (skool.com/recruitergtm).
+>
+> And if you ever want to brainstorm how to make your agency run leaner, just message me.
+>
+> Best,
+> Reyhan
+
+> Bucket B (GTME) copy is written + held in `projects/rgtm-outbound-funnel` notes / the OutboundOS doc — do NOT load until a GTME testimonial video exists and the "orchestrator"→"person" + CTA-frame fixes are applied.
 
 ---
 

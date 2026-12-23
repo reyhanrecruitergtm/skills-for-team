@@ -1,5 +1,7 @@
 # Skill: Research
 
+> **RETIRED 2026-10-21.** Perplexity was removed from the tech stack (Reyhan). Do not run `research.py`. For research use the `research` agent (web search) or Claude directly. Kept for reference only (archive rule).
+
 Deep research using Perplexity's sonar-deep-research model. Context-aware -- automatically injects Reyhan's business, priorities, and active projects into every query.
 
 ---

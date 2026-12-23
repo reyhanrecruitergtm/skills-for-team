@@ -27,6 +27,7 @@ The single checklist for taking one post from idea to tracked asset. Work top to
 - [ ] 2.7 **FAQ section:** 3-5 real questions (G3).
 - [ ] 2.8 **Word count** ≥ SERP median within 10% (B3), never under 600 (G1).
 - [ ] 2.9 **Voice pass (E, section G):** practitioner tone, British English, no AI vocabulary, ≤1 em dash, every sentence niche-specific, primary keyword 3-5 times max.
+- [ ] 2.0 **Article format (D6):** draft on `.claude/skills/website/article-draft-skeleton.html`. Paragraphs 1-3 sentences, exactly 3 takeaways, a figure every 250-300 words from the post's own facts, screenshot named where proof exists. Members by niche, never by name. No Clay; data = RecruiterGTM Data or Prospeo (D7). Voice files per E8.
 - [ ] 2.10 **Links + CTA:** 1 pillar + 2 spoke internal links (D2), CTA at end (D3), affiliate URL for every tool named (G6).
 
 ## Phase 3 — Review (Wave Review Framework in `SKILL.md`)
@@ -39,6 +40,7 @@ The single checklist for taking one post from idea to tracked asset. Work top to
 ## Phase 4 — Technical pre-publish
 
 - [ ] 4.1 H1 contains primary keyword exactly once (D1).
+- [ ] 4.1b Build in the article template (website skill section F): `content.tsx` with `ArticleLayout` + Kit, entry in `src/data/library.ts`, its own line in `app/sitemap.ts`.
 - [ ] 4.2 Metadata: title ≤60 chars, description ≤155, canonical URL, OG image (D5).
 - [ ] 4.3 JSON-LD: BlogPosting + FAQPage (+ VideoObject if the post embeds a video) — validate at https://validator.schema.org (D4).
 - [ ] 4.4 Visible publish date AND dateModified (C14).

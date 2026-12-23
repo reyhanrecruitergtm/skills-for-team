@@ -1,14 +1,23 @@
 # YouTube Content Skill
 
-Generate titles, descriptions, thumbnail concepts, tags, pinned comments, and LinkedIn clip ideas from a video outline or transcript. Built for Reyhan's RecruiterGTM YouTube channel.
+Produce everything for a RecruiterGTM YouTube video: the **full recording script** (in Reyhan's
+locked template format), plus the packaging — titles, descriptions, thumbnail concepts, tags,
+pinned comment, and LinkedIn clip ideas. This is the **production** layer; the **`youtube-planner`**
+skill owns the slate/tracker/series planning.
 
 ---
 
 ## How to Invoke
 
-Paste a video outline, transcript, or rough notes → `/youtube-content`
+Give a topic, outline, transcript, or "record a video on X" → `/youtube-content`
 
-The skill will output:
+**Two modes:**
+
+- **Script mode** (topic → recording script): the default when Reyhan says he wants to *record*
+  a video on a topic. Output = a full script in the locked template (see `script-template.md`).
+- **Packaging mode** (outline/transcript → metadata): titles, description, thumbnails, tags, etc.
+
+Script mode outputs a script HTML doc; packaging mode outputs:
 1. **5 title options** with different angles
 2. **Full description** (primary keyword above fold, hook, timestamps if needed, CTAs, links)
 3. **3 thumbnail concepts** with AI generation prompts (Ideogram / Nano Banana / Midjourney)
@@ -17,6 +26,123 @@ The skill will output:
 6. **End screen / card strategy**
 7. **Content pillar tag** (Content GPS matrix)
 8. **3-5 LinkedIn clip ideas** from the same video
+
+---
+
+## Locked Rules
+
+**A. Script = research first, then the template**
+- A1. **Never write a script cold.** For any topic Reyhan gives, FIRST research it from his own
+  context — the relevant skill(s), `memory/wiki/`, `projects/`, this week's Q&A deck
+  (`~/Desktop/Community-Decks/weekly-qa/`), and real client proof — then pour that into the template.
+  A well-researched outline grounded in Reyhan's material is the whole point, not a generic script.
+- A2. **Follow `script-template.md` line-for-line** (metadata header → Notes + "Before You Film"
+  box → Hook table → Body "Talking Points" table with A-Roll + B-Roll columns). Reference build:
+  `one-hire-builder-recruiter-script-v2.docx`. Read the template before writing any script.
+- A3. **A-Roll is talking points in Reyhan's voice, not a teleprompter read** — this satisfies the
+  "video = bullets not scripts" rule (`feedback_video_bullets_not_scripts`) because the body is an
+  outline to record *around*, following the fixed 7-beat body order.
+- A4. Deliver the script as a **.docx built on the latest script as its skeleton** (same tables,
+  same fonts), saved as `projects/youtube-channel-launch/scripts/<slug>-script-vN.docx`. That folder
+  syncs to Drive: link the synced file on the Pulse video card (`script_url`), and regenerate the
+  card's `recording_bullets` + `editor_notes` from the same script so card and doc never disagree.
+  New version = new file (bump vN), never overwrite. Never a native Google Doc. Never auto-open it.
+  (HTML until Nov 2026; .docx is what every script since has used — locked 2026-12-14.)
+- A5. Body order is fixed: credibility stack → problem → reframe/framework → build/steps
+  (each block ends "Realistic Outcome:") → live proof / "Here's the deal" → social proof → one CTA.
+- A6. **One intro line in every script (locked 2026-12-14, Reyhan):** Scene 2 opens
+  "I'm Reyhan Khan, founder of RecruiterGTM" / "We help recruitment agencies scale", then the
+  **two** approved stats that fit the topic, then one bridge line into the video. No other
+  positioning line ("we install Claude…", "fastest-growing community…") in the credibility stack.
+- A7. **Every script carries the "Before You Film" box:** a version line first (what changed, spoken
+  word count, minutes at ~180 wpm), one bullet per thing to check or decide on the day, and a last
+  line "Stats preflighted against CORE + context/me.md: …". An empty box = not ready to film.
+- A8. **Scripts written by anyone else (Shayan included) go through this same template and
+  preflight before the card moves to Film.** Rebuild into a new vN file; leave their original
+  untouched and say what changed in the version line.
+
+**B. Series, format, CTA (mirror youtube-planner)**
+- B1. Every video is exactly one series: **AI & Tech for Recruiters** (converter, hard CTA) or
+  **Founder Lessons** (nurture, soft CTA). Set it in the metadata header.
+- B2. Tech videos → hard CTA (Skool / claude-code-dfy / outbound-os / book a call). Founder → soft
+  CTA (newsletter + subscribe). Promotional mix ≤30%.
+- B3. Default editor = **Shayan**; graphics on request = **Shehroz**. Fill the B-Roll column for them.
+- B4. **Check the slate before you pick proof or a thesis.** Never publish two videos back to back
+  with the same client testimonial (Paul Lingle, Patrick Schildmann, Shana/Julia), and never repeat
+  the core lesson of a published video — point to it instead ("I made a whole video on this").
+  Spoken end-screen references only name videos that will be live first; otherwise say "the video
+  at the end of this one".
+
+**C. Preflight — verify before any script or description ships**
+- C1. **Approved stats only (single list for both YouTube skills, refreshed 2026-12-14):** 650+
+  agencies audited (80%+ of them knew only the 4 basic ICP fields) · 250+ GTM Engineers trained and
+  placed (98% still in role at 18mo) · 100+ Claude Ops Managers deployed · 50+ OutboundOS
+  deployments · 20+ SourcingOS deployments · 8 small software products built with Claude · 50+
+  offshore recruiters placed · **4 yrs recruitment systems / 8 yrs GTM**. Skool member count: read it
+  from `memory/wiki/CORE.md`, never from here. Client proof: Patrick Schildmann books five meetings a
+  week (Reyhan, 2026-12-14) + his public case study (2M impressions, 19k profile views, 5 campaigns
+  in 90 days). NOT valid: "700+ agencies", "8 years in recruitment", "250+ placed across 300+
+  companies". (`feedback_preflight_check`)
+- C2. **No revenue promises.** Sanctioned outcomes = profitability ↑, stress ↓, more conversations,
+  time bought back. Client numbers are testimonials only. (`feedback_no_revenue_promises`)
+- C3. **Never invent tool prices.** Use confirmed prices from context/deck; if a tool's price isn't
+  confirmed, present the total range and flag the unconfirmed one for Reyhan — don't assert a number.
+  (`feedback_never_assume_tool_prices`) · **Always use affiliate links** for any tool named in the
+  description (Clay, Instantly, HeyReach, Apify, Pin.com; Apollo is retired). (`feedback_always_use_affiliate_links`)
+- C4. **Talent placement stays educational** on YouTube — never pitch without ≥2 real sample
+  candidates + video intros (those live at the call stage). (`feedback_talent_needs_sample_candidates`)
+- C5. **Entity:** RecruiterGTM LLC on any on-screen legal/branding. **Positioning: scale is the
+  headline, Claude/AI is how we do it** (2026-12-10, `feedback_positioning_agency_scale`). Never
+  frame scale as a revenue promise to the viewer.
+- C6. Run script + description copy through the writing standard (humanizer + anti-slop) before
+  delivery; match the master-doc voice (one idea per line, practitioner, contrarian, British English).
+
+---
+
+## The Full Video Pipeline (locked 2026-10-02)
+
+A video is not done when the script is written. It is done when Reyhan can open one Pulse row,
+see what to record and where the visual lives, and start filming. Five artefacts, in this order.
+
+**1. The script** → `projects/youtube-channel-launch/scripts/<slug>-script-vN.docx` (see A4)
+Locked template (`script-template.md`), 6–8 min unless Reyhan says otherwise. Count the spoken
+words and divide by ~180 to check runtime before declaring it done — A-Roll bullets at 1,400
+words is roughly 8 minutes, and every added beat has to come out of somewhere else.
+
+**2. The companion blog post**, through both QC gates (CORE: Editorial ≥90, SEO 100%).
+Brief first, per `seo-engine` rule A1. The video and the post share their proof numbers, so
+write them together and fix a number in both or neither.
+
+**3. The landing page — the post, live, as the screen-share asset.**
+Build it as a real route in `projects/website-nextjs/app/<slug>/`, not a local file. Reyhan
+screen-shares a URL, not a file path. It needs: BlogPosting + FAQPage JSON-LD inline, a
+`/resources` card meeting the card standard (website skill section B), a `app/sitemap.ts`
+entry, and `vercel --prod` followed by **both** alias commands and a real verification request.
+
+**4. The visual.** Every explainer needs one diagram that carries the whole idea, built as
+markup in the page rather than an image, so it stays sharp and themeable. Build the thing the
+B-Roll column is already asking for, then point the script at it.
+
+**5. The Pulse row.** `create_content_post`, channel `youtube`, scheduled to the recording date.
+- `body` = the recording brief: script path, landing-page URL, the screen-share map (scene →
+  section), the headline numbers, and anything that must stay anonymised.
+- `internal_notes` = series, pillar, gate scores, preflight, open questions, runtime warnings.
+- **Pulse has no `update_content_post`.** You can only create. If a thin row already exists at
+  that slot, create the full one and tell Reyhan to delete the stub — never silently leave both.
+
+### Locked rules for the pipeline
+
+- **P1. The script's screen-share map points at a live URL, never a local draft path.** A map
+  pointing at `projects/blog-drafts/...` is useless on camera.
+- **P2. Anonymise the client unless Reyhan has confirmed clearance**, and say so in the Pulse row
+  so it cannot be forgotten at the edit.
+- **P3. Never publish an archived build of our own site to a public URL.** Old builds carry
+  retracted stats. Run them locally for the before/after and say so in the row.
+- **P4. Screenshots of a local site run in PRODUCTION mode**, never `next dev` — the dev badge
+  appears in the corner of the shot and on camera during a screen share.
+- **P5. Re-gate after porting.** A post that changes between passing its gates and going live is
+  not the post that passed. Either re-run them or say plainly in the row that the scores are
+  from the earlier version.
 
 ---
 

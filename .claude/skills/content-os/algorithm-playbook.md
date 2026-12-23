@@ -61,7 +61,7 @@ Source: Saywhat × The Creator Accelerator "State of the Algorithm" report (Q4 2
 ## 7. Lead magnets
 
 - **Custom GPTs are the top-performing lead magnet for small accounts right now** (e.g. "Outreach GPT") — it does the work FOR the ICP. Playbooks/one-pagers still work but underperform GPTs.
-- Winning funnel: genuinely valuable asset → hook that describes the value → "comment KEYWORD" → landing page that captures email. (Matches Reyhan's keyword CTA system; keywords stay locked per SKILL.md section H.)
+- Winning funnel: genuinely valuable asset → hook that describes the value → "comment KEYWORD" → landing page that captures email. (Matches Reyhan's keyword CTA system; keywords stay locked per SKILL.md section H.) **Overridden 2026-12-22 (SKILL.md H0): Reyhan stopped comment-keyword posts; default ending is a DM ask, a link or book a call. Keyword only on his request.**
 - For RecruiterGTM: a "Recruitment GTM GPT" / Claude-based tool giveaway fits the AI-implementer positioning perfectly.
 
 ## 8. Outlier system (how to improve week over week)

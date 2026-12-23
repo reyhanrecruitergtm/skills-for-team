@@ -6,7 +6,7 @@ description: >
   gather stats or data for LinkedIn/YouTube content, or prep for a sales call. Also invoke for questions
   like "what is X", "who is Y", "how does Z compare to", "what are the latest trends in", "find me
   information on". Do NOT invoke for simple questions answerable from existing context files, tasks
-  needing the Perplexity deep research script, or non-research tasks.
+  or non-research tasks.
 model: haiku
 memory: project
 tools: WebSearch, WebFetch, Read, Write, Glob, Grep
@@ -91,4 +91,4 @@ You have project-scoped memory at `.claude/agent-memory/research/`. Use it to bu
 
 ## Cost Awareness
 
-You are running on Claude Haiku -- optimised for speed and cost. Use this agent for quick, focused research (30-60 seconds). For exhaustive multi-source deep dives that need 2-4 minutes of synthesis, Reyhan can run the Perplexity script: `python .claude/skills/research/research.py "topic" --purpose [type]`
+You are running on Claude Haiku -- optimised for speed and cost. Use this agent for quick, focused research (30-60 seconds). For exhaustive deep dives, escalate to the main Claude session (the Perplexity script was retired 2026-10-21).

@@ -10,11 +10,30 @@ Paste the email thread + purpose + key points to hit → `/email-writer`
 
 ## Locked Rules
 
+### A0. NO POSITION, NO DRAFT (added 2026-09-29 — hard gate, runs before everything else)
+- A0.1 **Reyhan decides what the email says. I decide how it sounds.** Never invent a commercial, strategic or relationship position and write it as his.
+- A0.2 **The gate:** before drafting, check every substantive point against what Reyhan actually said, a context file, or a decision he already made. Any point that fails that check means STOP and ask him. This overrides the urge to be helpful by producing something.
+- A0.3 **This fires hardest on:** partnership / equity / JV replies, anything about price or scope changes, declining or conceding an ask, gating work on a signature or payment, IP and ownership, committing him to a deliverable or a deadline, and any reply where the other side made multiple asks at once.
+- A0.4 **How to ask:** research first (thread, Attio, Fireflies, Pulse) so the questions are sharp, then use `AskUserQuestion` with real options. Only ask what genuinely changes the draft, never what I can look up myself.
+- A0.5 **Recommendations are allowed, positions are not.** "Here's what I'd suggest and why" in chat is fine. The same opinion written into the email body as his settled answer is not.
+- A0.6 **"How do we make X work?" is not authorization to answer X.** It is a request for options and his input.
+- A0.7 The Generation Process below assumes Reyhan supplied the key points. When he has not, A0 replaces step 3: go and get them. Full case: [[feedback_never_decide_on_reyhans_behalf]].
+
 ### A. Skill invocation (mandatory)
 - A1. This skill is MANDATORY for ANY external email — replies, follow-ups, proposal-send notes, contract cover notes, short 3-line replies, anything. No freehand. Flagged repeatedly.
 - A2. Run the anti-AI pattern check (section C) on every email before showing to Reyhan. AI fingerprints kill credibility.
+- A2a. **Three scripts, then read it back. Script-clean is NOT ship-ready** (added 2026-09-30). Run all three: `content-os/banned_terms_check.py` (words), `humanizer/scripts/check_ai_signs.py` (grammar), `content-os/hollow_line_check.py` (empty sentences). Then read every sentence and apply the deletion test: if I delete this, what does the reader lose? Nothing means cut it. **A hollow line carries no banned word and no AI tell, so the first two scripts pass it clean** — that is exactly how "That's the sequence the team is working to." reached Reyhan. Passing scripts is the floor, not the gate.
+- A2b. **C10 means READ `content-os` Sections A-D in the file, every time.** Not the summary, not from memory. Section C (hollow lines) is the one that gets skipped, because the scripts create a false sense of done.
+
+### A3. Post-proposal questions — load the FAQ bank first (added 2026-09-12)
+- A3.1 **When the email answers a prospect's questions after a proposal has gone out, invoke `proposal-faq` BEFORE drafting** and answer from `.claude/skills/proposal-faq/faq-bank.md`. That bank holds Reyhan's real, dated answers on ownership, data security, tool costs, what counts as a conversation, post-pilot pricing, LinkedIn account safety, references, exit terms and scope boundaries.
+- A3.2 **Never answer one of those questions from inference.** Every claim must trace to a bank entry. No entry means ask Reyhan, then add it. Entries marked `NEEDS CONFIRMATION` never reach a client.
+- A3.3 **Never convert an internal rule into a client promise.** Three real failures caught on the Urbana reply (2026-09-11): an own-outbound volume rule quoted as a client LinkedIn limit, a Fireflies action item quoted as a delivered contract clause, and an internal dogfood capability described as standard client delivery. Internal rule files describe how WE run; they are not the service description.
+- A3.4 After Reyhan sends, fold his edits back into the bank; the sent wording wins.
 
 ### B. Approval flow
+- **B0a. Subject lines come from `/subject-lines`.** Invoke it (mode A2 cold email, A3 deadline/reoffer) rather than writing one inline. Cold-email and newsletter subject rules are opposites; that skill holds the split.
+- **B0. CHAT, NOT A DRAFT — LOCKED 2026-09-21 (Reyhan).** When Reyhan asks for a response, output the email in chat as plain text for him to copy-paste. Do NOT create a Gmail draft unless he explicitly asks ("draft it", "put it in Gmail"). "Give me / write me / send me the email here" means CHAT. And always write the reply against the person's LAST message, pulled and read first, never against the proposal or our own last send. Full detail: [[feedback_reply_in_thread]].
 - B1. ALWAYS show the email copy (To, Subject, Body) in chat for Reyhan to approve BEFORE creating any Gmail draft.
 - B2. Never send emails — only drafts. Reyhan sends. (Cross-cutting rule lives in `/memory/feedback_never_send_emails.md`.)
 - B3. When invoked from proposal-generator on finalize, follow proposal-generator section N rules for subject format and template.
@@ -49,6 +68,7 @@ For outbound and sales emails: subject 2–4 words lowercase internal-tone · bo
 - Price format on offers: "$4,497/year" with the /year suffix.
 - Cut social-proof tail lines from short reoffers (dropped "We're at 82 recruitment businesses inside now").
 - CTA variant: "Lmk if this is of interest." is approved alongside "Lmk if that's of interest".
+- **Seasonal close, Reyhan's own line (2026-12-03, December follow-up wave):** "I think December is the best time to get your systems in order, lmk if you think otherwise." He wrote it and called it effective at the end of an email. Use it verbatim as the final line on December follow-ups (email and LinkedIn). It replaces the separate exit-ramp line, because "lmk if you think otherwise" already gives the out.
 
 ### C6. Substance + Voice DNA from the 2026-08-25 Pat Corrigan reply (Reyhan's rewrite vs draft)
 Highest-signal lesson: **Reyhan answers with substance and pushes back — he does NOT reflexively agree when a prospect rescopes the deal.** The draft gave "yes / yes / yes" to his three asks; Reyhan's sent reply held the frame. When a reply-to-inbound involves scope/pricing, default to holding the offer structure, not accommodating.
@@ -64,9 +84,71 @@ Voice edits from the same rewrite:
 - **Real proof beats aspirational architecture.** The speculative Crelate paragraph → "Let's see what the Crelate MCP can do for us. I'm excited too because another one of my longterm clients has Crelate."
 - **Keep CTAs bare.** Timezone logistics cut → "Let's chat this Thursday? Lmk what time works for you guys." "you guys" is authentic; don't over-engineer scheduling.
 - Prefers "I'll quickly cover your three questions" over "Quick read on your three questions"; likes semicolons; echoes the buyer's own plan back verbatim when it's already right (the pilot paragraph survived unedited).
+- **Price change after removing an item: never relist the scope (Reyhan, 2026-12-01, Conrad Martin reply: "why are we listing things down again?").** Say what came out, the new price, and "Everything else in the bundle stays the same." The proposal already holds the list, even when the prospect asks for "the price and scope without it".
+
+### C7. THE HUMAN TOUCH — follow-up Voice DNA (mined 2026-09-18 from ~80 real sent messages, 20 Jul–18 Sep)
+
+Reyhan asked why his follow-ups feel human and the drafted ones do not. The gap is not word choice. It is that **his messages cost him something** — memory, attention, a bit of himself — and drafted ones cost nothing. Apply these deliberately; they are the difference.
+
+**H1. Lead with their life, not their pipeline stage.** He tracks personal facts across months and opens on them.
+- *"Hope you´re feeling well. Did you go over the video? I would HIGHLY recommend setting up systems before the baby arrives so you can accomplish the same amount of work but in less time."* (Daniela, pregnant)
+- *"Hey Isaac, belated Happy Birthday mate!"* · *"Happy belated Birthday Amber. Speak soon!"*
+- *"hope all is well with you and the fam"* · *"wish you great dental health! ;)"*
+- Before drafting, search the thread and the Fireflies summary for one personal fact. If one exists, it opens the message.
+
+**H2. Say that you care, in plain words.** The single most Reyhan line found:
+- *"I know things get busy but doing things manually is costing you A LOT of valuable time and I don't like to see that happen."*
+- Never write a neutral "is that still a priority?" when the honest version is "this is costing you and I don't like watching it."
+
+**H3. Use the bit. Be a person with a sense of humour.**
+- *"Senhor Falzarano, how are you doing?"* (mock-formal nickname)
+- *"yes I obviously remember you; in fact, I'm wearing a Holland 88 jersey right now haha"*
+- *"Mate this is crazy."* · *"Haha that is unbelievable"* · *"can somebody fix my nose in this thumbnail picture please? :D"*
+
+**H4. Explain your own gap or process honestly.** He never pretends the silence did not happen.
+- *"I wanted to give you a few buffer days before following up."*
+- *"I'm cleaning up my pipeline and realized we left this hanging. Are you getting my emails?"*
+- *"Your email had gone to my spam folder, so it sat there longer than it should have."*
+- *"In full transparency, the first month and half of the second month are spent setting up the engine..."*
+
+**H5. Offer the exit ramp out loud.** Gives permission to say no, which is why he gets answers.
+- *"Lmk if you don't want to set these systems up anymore and I'll stop."*
+- *"I´m not sure if you´re considering me a recruiter or remember our conversation."*
+
+**H6. Emphasis is ALL CAPS and doubled punctuation, never bold.**
+- *"A LOT"* · *"HIGHLY"* · *"MUST WATCH"* · *"congratulations on the record month!!"* · *"we shall meet at the next one!!"*
+
+**H7. Be generous on a no, and mean it.** Losses get warmth, not a last pitch.
+- *"That makes sense, Lauren. Let us know if you need help with anything else related to systems efficiency."*
+- *"I appreciate the transparency. Keep me posted in case you or your developer have any questions about the build."* (Eugen, after declining)
+- *"Sure Dan, take your time and have a great weekend!"* · *"Best of luck with your GTM adventure."*
+
+**H8. Bend over backwards on logistics and say so.**
+- *"I can manage a time between 4:30 pm and 6 pm your time or early in the morning your time, since I work late some days."*
+- *"Lmk what works for you guys Monday or Tuesday; I'll make that time."* · *"I'm fine with both."*
+
+**H9. Match their register, including language and faith.**
+- *"W salam Adnan bhai, don´t worry I have moved the next payment to end of Sep."* · *"If God wills, we shall meet at the next one!!"*
+
+**H10. Ask a real question back about their business.** Curiosity, not qualification.
+- *"What do you think about their data quality? Tested it yet?"*
+- *"One thing I'm curious about, what is the other vendor actually building for you?"*
+
+**H11. Scarcity is a plain fact with a real number, and he says why he is raising it.**
+- *"I'm asking because we have capacity to onboard..."* · *"I can onboard two more members this month before we´re at capacity."* · *"We have 7 retainer accounts."*
+
+**H12. VARY THE SHAPE. This is the one that gives a batch away.** Real sends run from one word to 400. *"Sent"* · *"Bumpp"* · *"No problem, take your time."* · *"Would this work, David?"* — alongside a full job-feed analysis. Openers vary too: "Hey" / "Hi" / "Good day, Jeff." / "Senhor Falzarano" / straight into the sentence.
+- **When drafting more than two messages at once, they must not share a skeleton.** Identical pain→question→scarcity→Lmk across a batch is the clearest possible tell that one system wrote all of them. Some should be two lines. Some should open on a joke. Some should carry no scarcity line at all.
+
+**The test before delivering any follow-up:** could this message have been sent to a different person by changing the name? If yes, it has no human touch, whatever else is right about it.
 
 ### Email type: Community Join Reply (newsletter JOIN CTA) — locked from real sends 2026-07-21
 Structure Reyhan used for William/Lisa/Simon: thanks for interest → (answer their specific questions directly, one per paragraph, if they asked any) → custom niche line citing real member feedback in THEIR niche (never invented; verify the member evidence first) → cost breakdown + deadline if price-sensitive → "Here is the Community Link" → "I'd also like to know more about your business and give you a quick walkthrough before you join. I'll also need to reduce our community price and add you live on a call; it doesn't have to be too long." → "Do you have time to speak tomorrow or Friday?" → Calendly line → "Lmk."
+
+### Email type: Invoice / Payment Request — locked 2026-11-23 (Reyhan rewrote the Jodi Mayer second-instalment email)
+- Relaxed, relationship-first, never a collections notice. Reyhan on the draft: *"This sounds like I'm demanding my dues right away."*
+- Structure: warm personal opener → the agreement in one plain line ("As we agreed almost a month ago, I'd only ask you to pay the second instalment once the deliverables from our side were sorted.") → where things stand + that we keep working with them ("we're in the launch phase, and we'll continue testing and working on them with you") → "Can you please pay this invoice when you get a chance?" → how to pay (card link / bank transfer, both in the invoice).
+- NEVER list dated deliveries as evidence ("Dani handed over X on 23 Oct, Komal set up Y on 12 Nov") — it reads like building a case. NEVER put a hard due date in the body; the due date lives on the invoice only.
 
 ### D. Preserve all explicit points
 - D1. When Reyhan lists multiple specific points to hit in an email, every one must survive into the final draft. Never silently drop or merge points across revisions. Especially "dogfood" + proof references — those get cut most often, never let it happen.
@@ -78,6 +160,16 @@ Every sentence is plain **subject → verb → object**. Lead with the thing, sa
 - E3. **No nominalizations that bury the verb.** "we configure it" not "we do the configuration of it"; "we decide" not "we make a decision".
 - E4. **Front the subject, not a throat-clear.** Cut openers like "In terms of…", "When it comes to…", "The thing to note is…" — start with the noun that acts.
 - E5. This applies to EVERY sentence in EVERY email, and reinforces content-os Section B (banned sentence patterns), which email inherits via C10. When in doubt, the shortest subject-verb-object version wins.
+- E6. **State a range/number with an actor + plain verb, not a scaffolded noun.** Reyhan flagged 2026-08-29: "Budget runs $400 minimum to $500 maximum per month for the GTM Engine" is clunky — it bolts "minimum/maximum" onto a vague verb ("runs") with no actor. Write "We're budgeting between $400 and $500 a month for the GTM Engine." Name who acts (We / the Client), pick one plain verb, drop the "minimum…maximum" scaffolding. Grammar: "between X and Y" OR "$400 to $500" — never "between $400 to $500".
+- E7. **Questions start with the question word. Never clip the auxiliary.** Reyhan flagged 2026-09-18 on the Dan Curtin DM. Every question opens with **Are you / Do you / Is that / Have you / Did you / Would you / Does**. Write the full interrogative, always.
+  - "Still looking to solve that this quarter?" → **"Are you still looking to solve that this quarter?"**
+  - "Still the plan?" → **"Is that still the plan?"**
+  - "Still keen?" → **"Are you still keen?"**
+  - "Still where the pain is?" → **"Is that still where the pain is?"**
+  - "Still what you want solved?" → **"Is that still what you want solved?"**
+  - "Still worth answering?" → **"Is that still worth answering?"**
+  - "Worth grabbing one?" → **"Would you like me to hold one for you?"**
+  Reyhan's own sent mail never clips: *"Did you see the proposal and video I sent above?"*, *"Are you getting my emails?"*, *"Do you have time to speak tomorrow or Friday?"*, *"Did you speak with the references?"*. The clipped form reads as a chatbot writing telegraphese, and it lands hardest on the closing ask, which is the one line that has to sound like a person. This applies to email, LinkedIn DMs, and any short message. Sentence fragments are still fine in statements ("Same pattern here."); the rule governs QUESTIONS only.
 
 ---
 
@@ -241,6 +333,7 @@ Think: smart friend updating you on something, not a sales rep closing a deal.
 - LinkedIn variant = same structure inline as one block, ending "Lmk if this is of interest."
 - Day-2 follow-up (both channels): "Sending this again in case it got buried. The window to join at {old price} instead of {new price}/year is still open." / LinkedIn: "Floating this back up in case it got lost."
 - Custom rows (e.g. a lead with a detailed prior call) keep the same skeleton but swap the generic bullets for call-specific deliverables, and open with the honest reason for the gap if there is one.
+- **Month-end discount reoffer (Reyhan, 2026-10-26):** the reason line is "I'm trying to close the month on a high and offering {X}% off if you join by {day date}." Use "join", never "sign". CTA: "Lmk if this is of interest and I can send you a discounted link to join." NEVER frame it as "your rate for {month}" / "October pricing" / "I'm taking X% off for October" (it implies a standing monthly price). Discount comes off the FINAL price that person was quoted; round down to whole dollars; subject "{$ saved} off until {day}".
 
 ---
 

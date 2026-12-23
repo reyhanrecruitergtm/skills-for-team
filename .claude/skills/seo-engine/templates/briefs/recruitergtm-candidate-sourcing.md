@@ -113,3 +113,13 @@ The post's core insights that travel off-domain:
 - [ ] Metadata: title ≤60, description ≤155, canonical, OG
 - [ ] CTA + affiliate URLs for any tool
 - [ ] Voice check + anti-slop rubric passed: no AI vocabulary, ≤1 em dash
+
+---
+
+## Refresh addendum, 2026-10-20 (live `/sourcing-guide` rebuilt as a SAMPLE for Reyhan's approval)
+
+- Applied to the LIVE route `/sourcing-guide` (the W44 draft at `projects/content-os-engine/drafts/2026-w44/blog-candidate-sourcing.html` was never published; this refresh supersedes it on the live URL).
+- **Keyword conflict resolved per the website content audit:** this hub owns "candidate sourcing" (+ "talent sourcing"); "candidate sourcing automation" belongs to `/blog/sourcing-automation-playbook` and is linked with that anchor. `seo-engine/SKILL.md` pillar table corrected.
+- **SERP re-check (WebSearch + fetch, directional):** aihr.com ~2,700 · lagrowthmachine.com ~3,500 · recruiterflow.com glossary ~1,300; plum.io and gusto.com blocked. Median (n=3) ~2,700; ours ~2,700. Shared subtopic: definition (3/3); near-misses: why it matters, strategies/channels, metrics, sourcer vs recruiter, process steps, tools. All covered.
+- Apollo removed; tool table now follows CORE waterfall (Blitz → Prospeo → Clay). Unsourced claims from the April version cut (300/day cap, 50+ InMails, 3-5x, 2% vs 15%, 24-hour shortlist).
+- **C3 (F3 disclosed exception):** ~1 stat cluster per 520 words. Sources: first-party builds (63%, 606 lawyers, cabling 200 → 15,000+) and Pin's 2026 benchmarks (linked). Padding would mean unverified vendor stats.

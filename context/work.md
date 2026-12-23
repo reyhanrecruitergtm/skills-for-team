@@ -1,9 +1,9 @@
 # Work & Business
 
-**Legal Entity:** The Ops Agent Lda. (Portugal)
+**Legal Entity:** RecruiterGTM LLC (Wyoming formation; 447 Broadway, 2nd Floor #3452, New York, NY 10013)
 **Brands:** RecruiterGTM (recruitment niche) | GTM Academy (broader agency incubator)
 
-Recognize RecruiterGTM, GTM Academy, and The Ops Agent Lda. as "Us."
+Recognize RecruiterGTM and GTM Academy as "Us." (There is no "The Ops Agent Lda." entity — RecruiterGTM LLC is the only legal entity.)
 
 ---
 
@@ -32,7 +32,7 @@ Standard tier: $1,497 one-time, 12 months access. Weekly live Q&A. Community del
 - Confirmed recurring MRR source
 
 ### 4. Affiliates
-- Setup Clay, Instantly, HeyReach, Apollo, Apify, Pin.com, etc. for clients using affiliate links
+- Setup Clay, Instantly, HeyReach, Apify, Pin.com, etc. for clients using affiliate links (Apollo retired 2026-10-07)
 - ~10% of revenue
 - Passive revenue attached to fulfilment
 
@@ -46,7 +46,7 @@ Standard tier: $1,497 one-time, 12 months access. Weekly live Q&A. Community del
 ## Revenue & Growth
 - **Current MRR:** ~$30,000/month (April 2026 actual)
 - **Active retainers:** 7
-- **Skool community members:** 87 (updated 2026-08-24)
+- **Skool community members:** read from `memory/wiki/CORE.md` (single source, currently 95 as of 2026-10-13). **Source of truth = Skool itself, never Pulse** — Pulse's email sync undercounts (82 on 2026-09-13). Pull it, never quote this line.
 - **Target (Q2 2026):** $60,000/month by end of Q2 — close 5 new retainers in May + 5 in June, hold 4 offshore placements/month
 - **Primary levers:** retainer close velocity (proposals → close in <14 days) + community sales + offshore placement margin
 
@@ -73,7 +73,7 @@ If a task doesn't support one of these three levers, flag it as "Low Priority."
 | Instantly | Cold email sending — current default |
 | HeyReach | LinkedIn outreach — current default |
 | Apify | LinkedIn scraping + URL verification |
-| Apollo | Company / people enrichment |
+| BlitzAPI | People + email enrichment, first step of the waterfall (Blitz → Prospeo → Clay). Apollo retired 2026-10-07 |
 | Google Workspace | Email + calendar |
 | Lovable | Client website builds |
 
@@ -111,5 +111,5 @@ Reference memory: `reference_recruitergtm_5_pillars.md`.
 ## Client Testimonials (GTM Academy)
 Stored in `references/business-model.md`. Key social proof:
 - Michael Alexander (Outreach AI) -- GTM Engineer running ops for 18 clients
-- Shana Marr -- Full offshore team, bought back 50% of her time
-- Julia Arpag -- SA Ops Manager now leads a team of 3, back-to-back million dollar years
+- Shana Marr -- Atlanta-based accounting & finance recruiter (My Ideal Recruiter, she is a CPA); built a team of 4 offshore recruiters with us, bought back 50% of her time (niche corrected 2026-09-15 — the earlier "legal recruiter" descriptor was wrong)
+- Julia Arpag -- runs Aligned Recruitment; 2 hires through us: 1 operations person + 1 offshore recruiter (Reyhan, 2026-12-14). Do not quote her revenue.

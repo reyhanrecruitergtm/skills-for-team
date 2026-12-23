@@ -16,7 +16,7 @@ _Q2 2026 (Apr – Jun). Currently mid-quarter — May 17 2026._
 
 ### Current State (as of 2026-05-17)
 - 7 active retainer clients
-- 80 Skool community members (as of 2026-07-20)
+- 94 Skool community members (Reyhan, 2026-10-06). **Source of truth = Skool itself, never Pulse** — Pulse's email sync undercounts (82 on 2026-09-13). Pull it, never quote this line.
 - ~$30k revenue in April 2026 (most recent closed month)
 - 4-person team (Reyhan, Salar, Shmookh, Daniyal) + Yehya joining as Ops VA
 

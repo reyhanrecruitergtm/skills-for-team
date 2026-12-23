@@ -88,6 +88,7 @@ Slop comes from two habits: **drafting before thinking**, and **describing our p
 - British/neutral English for Reyhan's voice; match the client's own voice for client campaigns.
 - Em dashes per [[feedback_em_dashes]] (default zero).
 - When unsure between two winners, ship both as an A/B and let reply data decide (control-beating).
+- **Non-sales asks to Reyhan's own network (subscribe to YouTube, a favour, an update) are a genuine personal note, not cold copy** (Reyhan, 2026-10-20). Say plainly what he's doing, why it matters to him, and the ask. No situation hook, no "most recruiters I speak to" claim, no pain-point framing. The Section B/D sales machinery does not apply.
 
 ---
 

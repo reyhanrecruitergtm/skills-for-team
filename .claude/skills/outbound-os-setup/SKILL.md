@@ -2,6 +2,10 @@
 
 Guide Reyhan through a full DFY OutboundOS GTM Engine setup for a client — from intake document to live Clay playbooks. Context-aware: reads the client's intake doc to generate Clay-ready configs, client approval messages, and per-playbook setup checklists.
 
+> **📐 Read the TAM build SOP before any list or person-finding work: `references/sops/tam-building-sop.md`.**
+> It carries the hard rules that were each learned by getting it wrong once — **D1–D2** domain-verify every match (a name lookup silently returns a different company), **D3–D4 + D9** a size *band* never decides a size gate (our reference firm shows LinkedIn "2-10" and has 16 staff), **D5** provider job-post counts are not live, **D6** provider silence is not proof a person doesn't exist so always fall back to the company's own LinkedIn/About page via Exa or Apify, **D7** every LLM-extracted name needs a verbatim evidence quote that you audit, **D8** the company's own leadership page outranks a provider's title field when it's the same human, **D10** meter the account balance rather than trusting a provider's reported cost, **D11** how to build a seniority ladder that doesn't drop Founding Partners or admit Talent Partners, **D12** let contactable rows win the cap. Plus **Step 6b** the ordered person-finding waterfall (Prospeo → Apollo → web fallback) and **Step 6c** ranking + batching.
+> Learned something new on a build? Add it there, numbered, with the failure that taught it.
+
 ---
 
 ## Locked Rules

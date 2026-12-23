@@ -11,6 +11,8 @@ The single source of truth for what each RecruiterGTM Skool course contains. Sto
 
 ---
 
+> **Course 2.0 (2026-12-21):** the current module list is `projects/skool-courses/course-2.0/course-map.html` (37 lessons). The four course files listed below are history. Edit `course-2.0/lessons-src/`, then run `build.py`, which builds the pages and syncs the Desktop copy.
+
 ## Locked Rules
 
 ### A. Two-location sync (mandatory after every edit)

@@ -4,7 +4,7 @@ _Last updated: 2026-05-09_
 
 ---
 
-1. **Claude + AI Implementations as #1 Sales Angle** -- Best-converting positioning right now. Every piece of content, every proposal, every sales conversation leads with "we install Claude + AI inside your recruitment agency." Talent placement is no longer part of the public pitch.
+1. **"We help recruitment agencies scale" as the #1 positioning (updated 2026-12-10)** -- Every piece of content, every proposal, every sales conversation leads with scaling the agency to its next stage. Claude + AI implementation is the flagship method under that headline, not the headline itself. Talent placement is public again (since 2026-07-15). Flagship lead magnet in planning: the Recruitment Agency Scaling Roadmap (`projects/recruitment-scaling-roadmap/`).
 
 2. **DFY 90-Day Pilots Quality** -- BD / Sourcing / Content engines. Where the new money is coming from. 3-month engagement per client with weekly reporting. Salar leads BD/Sourcing fulfilment; Daniyal leads Content + Claude builds.
 

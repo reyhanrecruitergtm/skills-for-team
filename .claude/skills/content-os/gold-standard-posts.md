@@ -233,3 +233,51 @@ Comment META and I will send you the free Meta Ads for Candidate Sourcing Playbo
 
 I'm Reyhan Khan, I post about how we help recruitment businesses install GTM Systems & Claude Code allowing their offers to stand out. If you want to follow the journey more closely, the newsletter link is in the first comment.
 ```
+
+---
+
+## 7. 1,000 True Fans → 100 Recruitment Businesses (2026-09-07 · RecruiterGTM Value / Mission)
+
+**What it demonstrates:** THE most valuable exemplar in this file, because it is Reyhan's own rewrite of a draft that had already cleared content-os + humanizer + anti-slop. Study the moves: flat oversized claim as the hook ("is my whole business plan", no hedge) · credential as an inline appositive · "My key take away was X" instead of setting up with what it is NOT · concrete artifact named ("I wrote this down in my launch plan") · **credits what was delivered before naming the gap** ("We have educated them on a lot of things they didn't know before. But that was never my goal.") · "we" for delivery, "I" for mission · concrete subject + active verb ("all 100 RecruiterGTM members to increase efficiency") · time horizon and end state spelled out ("go into 2027 with 100 happy customers") · personalised instruction rather than a fixed number ("pick the number of customers YOU can close in a year") · **one-word close ("Repeat.")** · no sign-off block. Full before/after diff in `edit-learnings.md` (2026-09-07 entry, L1–L14).
+
+*Typos in the live post, corrected here so they are not imitated: "impelementing", "$1,000,000 dollars", "my goal for till the end of the year".*
+
+```
+1,000 True Fans is my whole business plan.
+
+Kevin Kelly, founding editor of WIRED, wrote an essay in 2008.
+
+I only found the essay because Matt Gray mentioned it in one of his videos, and the core learnings stayed with me the whole time I was planning the RecruiterGTM launch.
+
+Kelly's math was simple. A thousand people who buy everything you make, at $1,000 a year each, is $1,000,000. Enough to live on, and enough to keep making the thing.
+
+My key take away was the idea of finding my thousand and then going above and beyond for them, again and again, until you are the only person they would think to call.
+
+That became the mission for RecruiterGTM. Find the 1,000 recruitment businesses I will go that far for.
+
+The goal I set for our first year was 100. A hundred agencies paying us every year to be their systems and strategy partner, I wrote this down in my launch plan before we had a single client.
+
+We have served 100 customers now. The community sits at 91 members, and we are embedded as the AI systems partner inside 9 recruitment agencies.
+
+So we have hit the target on paper. We have educated them on a lot of things they didn't know before.
+
+But that was never my goal. RecruiterGTM has to take them ALL through a transformative experience by implementing our five pillars philosophy:
+
+🪓 Productization: the offer, the niche, the pricing
+🪓 The AI layer: Claude wired into their own stack
+🪓 Outbound: BD campaigns that run whether or not they are at the keyboard
+🪓 Applicant tracking: the database being worked instead of stored
+🪓 Content and authority: inbound that compounds
+
+By December I want all 100 RecruiterGTM members to increase efficiency significantly in at least one of the five pillars.
+
+So my goal for the rest of the year is to go deeper into the problems of the recruitment founders we are already working with, so we go into 2027 with 100 happy customers.
+
+The same concept can be applied to every B2B business model.
+
+Whether you run a service business like a recruitment agency or a product business like a SaaS, this can work.
+
+Pick the number of customers you can close in a year. Go deeper into their problems than anyone else is willing to go.
+
+Repeat.
+```

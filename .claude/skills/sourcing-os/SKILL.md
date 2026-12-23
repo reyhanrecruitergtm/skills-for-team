@@ -4,6 +4,10 @@ Fully managed candidate sourcing engine powered by Claude Code. Scrape target fi
 
 This is the internal execution engine behind RecruiterGTM's SourcingOS managed service. It delivers 30–50 quality candidate conversations per month across 4 evergreen role pipelines.
 
+> **📐 Read the TAM build SOP before any list or person-finding work: `references/sops/tam-building-sop.md`.**
+> It carries the hard rules that were each learned by getting it wrong once — **D1–D2** domain-verify every match (a name lookup silently returns a different company), **D3–D4 + D9** a size *band* never decides a size gate (our reference firm shows LinkedIn "2-10" and has 16 staff), **D5** provider job-post counts are not live, **D6** provider silence is not proof a person doesn't exist so always fall back to the company's own LinkedIn/About page via Exa or Apify, **D7** every LLM-extracted name needs a verbatim evidence quote that you audit, **D8** the company's own leadership page outranks a provider's title field when it's the same human, **D10** meter the account balance rather than trusting a provider's reported cost, **D11** how to build a seniority ladder that doesn't drop Founding Partners or admit Talent Partners, **D12** let contactable rows win the cap. Plus **Step 6b** the ordered person-finding waterfall (Prospeo → Apollo → web fallback) and **Step 6c** ranking + batching.
+> Learned something new on a build? Add it there, numbered, with the failure that taught it.
+
 ---
 
 ## Locked Rules
@@ -17,6 +21,109 @@ This is the internal execution engine behind RecruiterGTM's SourcingOS managed s
 ### B. Candidate links (cross-cuts with proposal-generator J4)
 - B1. Candidate tables use personal LinkedIn (`linkedin.com/in/`) URLs. Company tables use company LinkedIn (`linkedin.com/company/`) URLs. NEVER mix.
 - B2. If candidates legitimately lack personal profiles (blue-collar workers), label the column "Employer" and note explicitly that these are employer pages.
+
+### C. The Run Pipeline — LOCKED 2026-09-29 (built on the PACE Global / QSRA run)
+Every open role runs through these seven stages **in order**. Never append rows to a finished list without putting them through the whole pipeline — on the QSRA run, 18 rows were appended after QC and rejected at 44% versus 6% for pipelined rows. That failure is the reason this section exists.
+
+- **C1. Classify the role first.** Decide which of the two the brief is:
+  - **SKILL-DEFINED** (QSRA, SC/DV clearance, a named ATS, a specific certification, a niche modelling language). The skill lives in profile body text and **no database holds it as a filter**. → keyword-led discovery (C2). A title search here returns mostly wrong people.
+  - **TITLE-DEFINED** (Recruitment Consultant, P6 Planner, Quantity Surveyor). → title + employer search is fine, Apollo/Prospeo lead.
+  - Get this wrong and everything downstream is wrong. On QSRA, title-led Apollo search returned ~60% flood-risk / credit-risk / insurance people; keyword-led returned a 44% genuine hit rate.
+- **C2. Discovery — minimum 3 independent nets, then dedupe by profile slug.** Never rely on one source.
+  1. **Google X-ray via Apify** (`apify~google-search-scraper`, REST API, key in `.env`) — `site:uk.linkedin.com/in "<skill term>"`. Highest precision for skill-defined roles. **One rare keyword per query** — stacking two quoted phrases returns zero. Google caps at 10 results/page, so use `maxPagesPerQuery` 5–6, not `resultsPerPage`.
+  2. **Exa semantic** — `category:"linkedin profile"`. Catches people who describe the work without using the acronym.
+  3. **Exa find-similar** — seed from 3–4 confirmed practitioners once found.
+  4. **Targeted regional sweeps** where a location is under-represented.
+  - Overlap between nets should be LOW (~5%). High overlap means the nets are not independent and coverage is thinner than the count suggests.
+- **C3. Read the profile text. This is the qualification layer.** Scrape every deduped URL with `harvestapi~linkedin-profile-scraper` (`profileScraperMode: "Profile details no email ($4 per 1k)"` — $0.004/profile). Pull headline, about, **every experience description**, skills, certifications. Use the no-email mode: Prospeo is free and gives better coverage (see C4).
+- **C4. Contact waterfall — free surface first.** Prospeo (`enrich_person({linkedin_url})`, ~50k free credits/mo, returns work email + **mobile** + full `job_history` with tenure) → Apollo `people_bulk_match` for misses → **SalesQL for personal email + direct dial (NOT WIRED — needs an API key)**. Enrich ONLY candidates that passed C5. Never enrich rejects.
+- **C5. Score and gate** (see section D).
+- **C6. Two independent QC subagents** (see section E).
+- **C7. Deliver** — `.xlsx` built with openpyxl, plus a **Method & Caveats sheet** stating the funnel, the evidence rule, what was deliberately excluded, and the known limits. Prospects → `~/Desktop/Proposals/` as a flat file; signed clients → `~/Desktop/Clients/<client>/`.
+
+### D. Scoring Framework — LOCKED 2026-09-29
+Every candidate carries an auditable score. Never a vibe, never an unexplained ranking.
+
+- **D1. THE EVIDENCE RULE — the single most important rule in this skill.** Every row carries a **verbatim quote from that person's own profile** proving the criterion. **No quote, no row.** The client can spot-check any line against the public profile in seconds, which is exactly what makes the list defensible.
+- **D2. Evidence tiers.**
+  - **STRONG** — the exact term, explicit (e.g. "QSRA", "quantitative schedule risk analysis").
+  - **GOOD** — a named tool of the right class plus a matching role.
+  - **MODERATE** — an adjacent term plus technique evidence plus a matching role.
+  - **FAIL** — everything else. Dropped.
+- **D3. Evidence SOURCE outranks evidence COUNT.** Weight: role description 3 · about section 2 · headline 1 · skill tag / certificate 0.5. **Require at least one role-description or about-section quote.** A skills-section tool name or a training certificate alone is NOT proof of practice — it is proof of attendance.
+- **D4. Dedupe evidence by quote text before counting.** The same sentence matching three keywords is ONE proof, not three. Counting it as three inflates a thin row into a STRONG one.
+- **D5. Recency gate — evidence must come from the CURRENT role** to be claimed as current practice. Evidence from a previous employer is career history: still valid for qualification, never for a present-tense claim. On the QSRA run 11 of 17 "current programmes" were actually past roles.
+- **D6. Know your tool classes.** Naming a tool wrongly exposes us to a practitioner instantly. For schedule risk: **Monte Carlo engines** = Primavera Risk Analysis / Pertmaster, Safran Risk, Acumen Risk, @RISK, Tamara. **Risk registers (NOT modelling tools)** = Active Risk Manager (ARM), Predict!, Xactium, riskHive. Build the equivalent class list for any new niche before writing a single hook.
+- **D7. Lane, not just score.** Tag every row **CORE** (owns and runs the work) or **ADJACENT** (feeds the work — e.g. a planner preparing the programme a QSRA is run on). Both can be useful; presenting ADJACENT as CORE is what loses trust.
+- **D8. Confidence column on every deliverable** — **VERIFIED** (evidence shows they build/run it) vs **REVIEW** (genuine exposure, thinner or governance-level; worth a screening call, not a guaranteed match). Never present REVIEW rows as proven.
+- **D9. Two-quote floor.** Prefer at least two independent quotes, one from the current role. Single-quote rows are REVIEW at best.
+- **D10. Placeability gate — runs before scoring.** Drop: owners of their own firm (Founder / Managing Partner / Founding Partner, or Director of a micro-company whose name reads like a personal vehicle or matches their initials), employees of software vendors in that niche, self-employed consultants, retired, career-break, and anyone whose current occupation is a different profession. Seniority is NEVER a disqualification — "Associate Director" and "Director" inside a large firm are placeable and belong in a tagged flank.
+- **D11. Discipline false-positives — build the list per niche before running.** Worked example: **"QRA"** means *quantitative risk **assessment** of hazards* (explosion, fatality, consequence modelling) in process safety, oil & gas and nuclear safety — a completely different discipline from *quantitative schedule risk analysis*. Anyone from a Risktec / DNV Phast / HAZOP background matching on "QRA" is a false positive.
+- **D12. Openers may assert ONLY what a quoted current-role string supports.** No programme unless it is evidenced in the current role. No tool unless it appears verbatim in a quote. When neither exists, write a deliberately general line — a general opener is fine, a wrong one is not. On the QSRA run an unconstrained generator produced factual errors in 64% of openers, including inventing a programme and calling a risk register a modelling tool.
+
+### E. QC Gates — LOCKED 2026-09-29 (mandatory, per CORE [[feedback_min_two_qc_agents]])
+- **E1. Two independent subagents, different lenses, before ANY list reaches Reyhan.** Gate 1 = **evidence** (does the quoted proof actually show practice? discipline false-positives, thin evidence, adjacent-not-core). Gate 2 = **data integrity and placeability** (shared/role mailboxes, email-vs-name mismatch, domain-vs-employer mismatch, merge readiness, geography, duplicates, conflict pairs). The producing agent never judges its own output.
+- **E2. Gate 2 must check for role mailboxes explicitly.** `risk@`, `info@`, `pmo@`, `hr@`, `careers@` and similar verify *because* they are catch-alls. On the QSRA run `risk@atkinsglobal.com` sat in the file marked VERIFIED — a poaching email into a team-wide risk inbox.
+- **E3. Email-vs-name check.** Reject any address whose local-part is built from a credential (`gradirm`, `irmcert`, `pmp`), reverses to surname-firstname, or drops half a double-barrelled surname. At a large employer that address is very likely a **different person**.
+- **E4. Domain-vs-employer check.** A domain contradicting the stated employer, a foreign-country domain for a UK-based person, or two different domains for the same employer across rows = hard fail, do not send.
+- **E5. Conflict pairs.** Never put two people from the same employer in one batch where one manages the other. Name the pair and pick one. This is how a client loses an account.
+- **E6. Rejections are DATA, not memory.** Write every rejected name to a persistent `qc_blocklist.json` that every selection pass reads. On the QSRA run a rejected candidate ranked straight back into the list because a later selector was a fresh script with no memory of the earlier verdict.
+
+### F. Reporting the number honestly
+- **F1. Never pad to hit a promised count.** If the qualified pool is smaller than the number promised, report the real number, show the funnel, and say what the shortfall is. A short list with a stated method survives scrutiny; a padded one fails the first spot-check.
+- **F2. Report scarcity as a market finding.** "Manchester and Birmingham pools are genuinely smaller, not under-searched" is useful intelligence for the client, not an excuse.
+
+### G. THE GATE CHECKLIST — LOCKED 2026-09-29
+Every item below is a **real failure caught on the PACE/QSRA run**, not a hypothetical. Both QC subagents run this list. A pack does not ship until every line is answered. The failure that produced each rule is named so nobody talks themselves out of it later.
+
+**G-CONTACT — every email, before it enters a send list**
+- **G1. Role / shared mailbox.** Reject `risk@`, `info@`, `admin@`, `pmo@`, `hr@`, `careers@`, `enquiries@`, `office@`, `contact@`. *These verify BECAUSE they are catch-alls.* → `risk@atkinsglobal.com` sat in a pack marked VERIFIED; a poaching email would have gone to a team-wide risk inbox at the candidate's own employer.
+- **G2. Local-part built from a credential.** Reject anything containing `irmcert`, `gradirm`, `pmp`, `cmirm`, `chmc`, `mapm`, `ceng`. → Apollo read "Caroline Wolff GradIRM" as surname *Gradirm* and generated `caroline.gradirm@rolls-royce.com`.
+- **G3. Reversed local-part** (`surname.firstname` where every other row at that employer is `firstname.surname`). → `balaam.robert@scalian.com`, `khan.imran@edf.fr`.
+- **G4. Double-barrelled surname truncated.** `caitlin.smith@pwc.com` for **Caitlin McGlone-Smith** — at a firm with thousands of staff that is very likely a *different person*. Any address dropping half a surname is unsafe.
+- **G5. Domain contradicts the stated employer.** → `alison.shaw@scottishpower.com` on a Turner & Townsend record. Hard fail, do not send, re-source the row.
+- **G6. Foreign-country domain for a UK-based person.** → `khan.imran@edf.fr` (UK EDF is `edfenergy.com`), `tmartin@dragados-usa.com` for a Birmingham-based employee.
+- **G7. Two different domains for the SAME employer across rows.** One is wrong. → `orsted.com` vs `orsted.co.uk`; `turntown.com` vs `turntown.co.uk`; `atkinsglobal.com` vs `atkinsrealis.com`.
+- **G8. MX-check any unusual or non-obvious domain** before it ships (`dig +short MX <domain>`). Confirmed live on the QSRA run: `cmr.london` → Microsoft 365, `gardiner.com` → Mimecast EU.
+- **G9. PATTERN-GUESS emails are labelled, never presented as verified.** If the guess also trips G2–G6, drop it rather than label it.
+
+**G-PERSON — placeability, before scoring**
+- **G10. Scan the HEADLINE, not just the title.** → Graham Ramsden's title read "Principal Risk Analyst"; his headline read *"Retired (December 2023)"*. Title-only checks pass retirees. Same for career breaks, "open to consultancy", and self-employment.
+- **G11. Owns the firm.** Founder, Co-Founder, Founding Partner, Managing Partner, or Director of a micro-company whose name is a personal vehicle (initials-based Ltd, a personal domain, a name matching their own). → *PJS Professional Services* = **P**aul **J** **S**utcliffe; *CRITICAL PLANNING LIMITED*; *pinpointplan.co.uk*; *The Risk Collective*; *RiskUnlimited*.
+- **G12. Works for a vendor in this niche.** They sell the tool rather than practise the discipline. → riskHive, Safran Software Solutions, SharpCloud, RiskMotion, Siemens Digital Industries.
+- **G13. Seniority is NEVER a disqualification.** "Associate Director" and "Director" inside a large firm are placeable and belong in a tagged flank. → a naive `"director" in title` rule binned 21 legitimate senior candidates in one pass.
+- **G14. Off-niche employer.** The discipline belongs to a sector. Flag anyone whose current employer sits outside it. → an *Operations Analyst at New Balance* and a *Risk Lead at Microsoft* both scored into a UK infrastructure QSRA list.
+- **G15. Conflict pairs.** Never batch two people from one employer where one manages the other. Name the pair, pick one. → KBR (Head of Risk + his own Risk Manager), Ørsted, Turner & Townsend. Also watch employer *density* — five rows at one firm is visible to that firm.
+
+**G-EVIDENCE — before a row is scored**
+- **G16. Discipline false-positive list, built per niche BEFORE the run.** → **"QRA"** in process safety / oil & gas / nuclear safety means *quantitative risk **assessment** of hazards* (explosion, fatality, consequence modelling), NOT schedule. Risktec, DNV Phast, HAZOP, HAZID, Bowtie backgrounds matching on "QRA" are false positives.
+- **G17. Dedupe evidence by quote text before counting.** One sentence matching three keywords is ONE proof. Counting it as three turns a thin row into a STRONG one.
+- **G18. Two-quote floor**, at least one from the current role. Single-quote rows are REVIEW at best, never VERIFIED.
+- **G19. Tool-class check.** Never call a risk register a modelling tool. → **Monte Carlo:** Primavera Risk Analysis/Pertmaster, Safran Risk, Acumen Risk, @RISK, Tamara. **Registers:** Active Risk Manager (ARM), Predict!, Xactium, riskHive, ServiceNow GRC. Calling ARM a modelling tool exposes us instantly to any practitioner.
+- **G20. Never inherit the candidate's own typo as our claim.** → a profile read *"**Qual**itative Schedule Risk Analysis (Safran)"*. Safran is quantitative, so it is almost certainly her slip — but **as written the profile contains no QSRA claim**. Name the tool instead and confirm on the call.
+
+**G-FIELD — before anything is merged into copy**
+- **G21. Name fields carry credentials.** Strip MAPM, MSc, IRMCert, GradIRM, CMgr, MCMI, MCIOB, PMP, ChPP, CEng, ACMA, CGMA, PhD, Dr. → *"Dr. Mohamed Abdelaal, PhD, MSc, BSc, MCIOB, PMP"* would have merged verbatim.
+- **G22. Unusable names.** A surname that is a single initial ("Nadia R."), or an unseparated slug with no email to corroborate the split (`obarouwuseba`). **Do not guess a split.** Drop or route to LinkedIn-only.
+- **G23. Name-order traps.** Some slugs are surname-first (Hungarian and others) — a naive split greets the wrong name. Corroborate against the email local-part.
+- **G24. Never merge the TITLE field.** It carries scraped typos and case errors — *"Risk Managment"*, *"Programme manager"*, *"Senior Planner & Project Control Lead £10m+ Clean Room Portfolio"*, *"…at Exyte"*. Use the headline if a role must be named.
+- **G25. Strip residue that prints in the message** — asterisks (`C-Network Group*`), trailing pipes, double spaces, embedded newlines, trailing commas, lowercase company names.
+- **G26. Record-vs-headline conflicts.** → row said *Risk Manager*, headline said *Senior Planning Engineer*. Resolve before addressing anyone by title.
+
+**G-CLAIM — every opener**
+- **G27. An opener may assert ONLY what a quoted string supports.** No programme, tool or achievement that is not in a quote. → an unconstrained generator produced factual errors in **64% of openers**, including inventing "Network Rail" as a programme for a man whose *employer* it was.
+- **G28. Tense follows the evidence.** Current-role evidence → present tense. Previous-role evidence → past tense (*"when you were running QSRAs at X"*). Claiming present-tense work someone left years ago is the most visible error a sender can make.
+- **G29. Employers are not programmes.** "National Grid" and "Network Rail" are organisations. Naming one as the programme someone is "running schedule risk on" reads as not having opened the profile.
+- **G30. A general opener is fine. A wrong one is not.** Where no current-role programme or tool is evidenced, write deliberately general copy.
+
+**G-GEOGRAPHY**
+- **G31. City is the candidate's stated location**, never the employer's head office — but **check the role and evidence for contradiction**. → a "London" row whose role was *"Risk Coordinator | NEOM – Trojena Project"* (Saudi Arabia); another at *Qiddiya*. Flag any row whose own project or evidence sits in another country.
+
+**G-PROCESS**
+- **G32. NEVER append rows to a finished pack.** Every row goes through the whole pipeline (Rule C) and both gates. → appended rows rejected at **44%** versus **6%** for pipelined rows, in the same run.
+- **G33. Rejections are DATA.** Write every rejected name to `qc_blocklist.json` **in the same script that drops them**, and read it in every selector. **Normalise whitespace and case on both sides when matching** — `"ranjini hegde"` does not match `"ranjini  hegde"`. This rule was broken three times in one run before it held; three rejected candidates ranked straight back into the list.
+- **G34. Audit files must be built from the FINAL merged records.** → two QC gates once audited a stale file and reported every name and opener as missing, wasting a full round on an artifact of the export, not the data.
+
 
 ---
 
@@ -32,7 +139,13 @@ Examples:
 
 ---
 
-## Waterfall v2 — Pin-First Sourcing (PRIMARY MODE)
+> **⚠️ SUPERSEDED FOR SKILL-DEFINED ROLES (2026-09-29).** The Pin-first waterfall below still applies to TITLE-DEFINED roles.
+> For **SKILL-DEFINED** roles (a named certification, clearance, tool or technique — the skill lives in profile body text and no
+> database filters on it), follow **Locked Rule C: The Run Pipeline** instead — keyword-led X-ray discovery, then profile-text
+> qualification. Pin MCP and the Apify MCP were both down as of 2026-09-29; **Apify works fine over its REST API** with
+> `APIFY_API_KEY` from `.env`, which is how the PACE/QSRA run was executed.
+
+## Waterfall v2 — Pin-First Sourcing (TITLE-DEFINED ROLES)
 
 The default path when given a JD or job role. End-to-end: JD in → Google Sheet of 200–500 qualified candidates out, scored against criteria with personalised hooks. This replaces the per-firm scraping path for any sourcing brief that starts as a role (not a firm directory).
 
@@ -44,7 +157,7 @@ The default path when given a JD or job role. End-to-end: JD in → Google Sheet
 | 2 | **Prospeo** (own API key, PRO plan — 15k credits/mo at zero cost) | Primary email enrichment from LinkedIn URL → verified email. Burn freely. Memory: `reference_prospeo_api.md`. CLI: `.claude/skills/prospeo/prospeo.py` |
 | 3 | **Apollo** (MCP) | Second pass for whatever Prospeo missed — work email, personal email, phone, current employment metadata |
 | 4 | **Apify Google Search** | Third pass — cross-validate LinkedIn URL if Pin's missing/stale, or scrape profile bio for additional context |
-| 5 | **SalesQL** *(planned)* | Fourth fallback for personal email + direct dial when all three above miss |
+| 5 | **SalesQL** *(NOT WIRED — needs API key from Reyhan)* | **The personal-email gap.** Prospeo and Apollo return mostly WORK emails. For candidate sourcing the work address is the wrong channel — you are asking someone to leave the employer whose inbox you are writing to, often one that is monitored. SalesQL is the personal email + direct dial layer. Until the key is in `.env` as `SALESQL_API_KEY`, personal-email coverage is a known hole and must be stated as a limit on every pack. |
 | 6 | **Web research** (Apify + Exa) | Recent posts, awards, news, deals — fuel for the hook |
 | 7 | **Claude qualifier** | Score against each must-have criterion (✓/✗), overall fit /10, 1-line personalised hook |
 
@@ -182,7 +295,7 @@ These need Reyhan's answer before the build:
 2. **Target count for first test** — 50 (default) or higher?
 3. **Apollo credit budget** — confirm cap before bulk enrichment.
 4. **Output Drive folder** — which Drive folder gets the sheet?
-5. **SalesQL key** — when ready, paste API key so we can wire Layer 4.
+5. **SalesQL key — OPEN BLOCKER (asked again 2026-09-29).** Paste the API key into `.env` as `SALESQL_API_KEY` to wire the personal-email + direct-dial layer. Without it every candidate pack ships with work emails only, which is the weaker channel for passive candidates. This is the single highest-value gap in the waterfall.
 
 ---
 

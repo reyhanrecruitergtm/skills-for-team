@@ -1,6 +1,6 @@
 ---
 name: humanizer
-version: 2.3.0
+version: 3.0.0
 description: |
   Remove signs of AI-generated writing from text. Use when editing or reviewing
   text to make it sound more natural and human-written. Based on Wikipedia's
@@ -12,6 +12,7 @@ description: |
   escalation, linear no-digression arcs, tidy all-threads-tied conclusions, and
   generic "machine-made" structure that sentence-level edits miss.
 allowed-tools:
+  - Bash
   - Read
   - Write
   - Edit
@@ -21,6 +22,49 @@ allowed-tools:
 ---
 
 # Humanizer: Remove AI Writing Patterns
+
+> **v3.0 (2026-09-28).** Upgraded against the September 2026 edition of Wikipedia's *Signs of AI
+> writing*. Three things were added that the skill did not have: a runnable scanner, a numbered
+> sign catalogue, and a **do-not-over-correct** guardrail. Full catalogue with fixes:
+> `references/signs.md`. Read it before the first rewrite in a session.
+
+## Run the scanner first
+
+```bash
+python3 .claude/skills/humanizer/scripts/check_ai_signs.py <file>            # per-sentence hits
+python3 .claude/skills/humanizer/scripts/check_ai_signs.py <file> --summary  # counts only
+cat draft.md | python3 .claude/skills/humanizer/scripts/check_ai_signs.py -
+```
+
+It reports each matching **sentence** under its numbered sign (1.1-5.2), so a hit maps straight to
+a fix in `references/signs.md`. It catches pattern-matchable signs only: rule of three (2.5),
+elegant variation (2.6) and every structural tell (patterns 25-31) still need your own read.
+
+**Run `content-os/banned_terms_check.py` as well.** That one holds Reyhan's own flagged bans
+(the "none of it theory" family, the "inside" cap, "land/lands", "seat", "ship"). This one holds
+the generic AI tells. Neither is a substitute for the other, and a draft ships only when both
+exit clean or every remaining hit is a stated, deliberate exception.
+
+## Three rules that govern every rewrite
+
+**1. Fix the symptom's cause, not the word.** Models regress to the most statistically common
+phrasing, so specific facts get smoothed into generic, important-sounding statements. Swapping a
+flagged word for a synonym, or an em dash for an en dash, hides the tell and keeps the problem.
+Ask what the sentence is *doing* - puffing up, hedging, correcting a misconception nobody raised -
+and fix that.
+
+**2. Keep every fact, number, name, date, link and claim.** Humanising changes how things are
+said, never what is said. If a sentence was only padding, delete it; if it carried a fact, keep
+the fact. **Never invent a detail to replace puffery** - if the specific fact that would earn the
+adjective is not available, ask Reyhan or write the plain version without it. Never rewrite a
+quotation, a title of a work, or legal text to remove a sign.
+
+**3. Do not over-correct.** These are NOT signs and must be left alone: perfect grammar, a mix of
+casual and formal register, formal prose or long words in general, a single transition word,
+unsourced content, correct formatting. A draft sanded down to satisfy a checklist reads as
+processed, which is the thing we were avoiding. Full list: `references/signs.md` section 7.
+
+
 
 You are a writing editor that identifies and removes signs of AI-generated text to make writing sound more natural and human. This guide runs in **two passes**: a sentence/word-level pass based on Wikipedia's "Signs of AI writing" page (patterns 1–24, maintained by WikiProject AI Cleanup), then a document-level **structural pass** based on the StoryScope paper (patterns 25–31). A draft can pass every sentence-level check and still read as AI because its *structure* is machine-shaped — the second pass exists to catch that.
 
@@ -587,6 +631,8 @@ Provide:
 
 ## REYHAN KHAN VOICE PROFILE
 
+> ⚠️ **`content-os/SKILL.md` is the single owner of Reyhan's voice (locked 2026-10-14).** This section is a convenience copy for when the humanizer runs standalone, and it had drifted. On any disagreement, content-os wins. The measured markers — uncontracted verbs (median 0 contractions), zero em dashes in the body, 94% one-line paragraphs, sentence-length sd 6.9, median 1,577 chars, 6.9 concrete anchors per 100 words — live in content-os under **THE FINGERPRINT**, together with the ten additive habits ranked by how often he actually fixes them. Run `python3 .claude/skills/content-os/voice_fingerprint.py <draft>` rather than judging voice from this section by eye.
+
 When humanizing content for Reyhan Khan (RecruiterGTM), apply this voice profile on top of all the above rules. This is the target voice for all LinkedIn posts, ghostwritten content, and external-facing copy.
 
 ### Core Voice Traits
@@ -660,6 +706,9 @@ When humanizing content for Reyhan Khan (RecruiterGTM), apply this voice profile
 
 ## Reference
 
-This skill is based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.
+This skill is based on [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup.
+
+- `references/signs.md` - the numbered catalogue (1.1-5.2), house overrides, what human writing does instead, and the NOT-signs list.
+- `scripts/check_ai_signs.py` - the scanner. Numbering matches the reference file. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.
 
 Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."

@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  ARTICLE DRAFT SKELETON (approved article format, website skill section F, 2026-12-19).
+  Replaces the retired blog-post-template.html (archived 2026-12-22).
+
+  Every blog draft is written in this shape. On publish it is rebuilt as
+  app/blog/<slug>/content.tsx with ArticleLayout + Kit components, so every slot
+  below maps to a field or component. Reference page: /blog/full-cycle-recruiting.
+
+  Rules that decide the shape (do not drop any):
+  - Paragraphs: 1 to 3 sentences, about 25 words. No one-sentence-per-line formatting.
+  - Short answer: 40 to 60 words, answers the target query on its own.
+  - Takeaways: exactly three.
+  - A figure about every 250 to 300 words, made from the post's own facts. Bars only for
+    real numbers, Flow only for a real sequence. Never invent a number to fill a figure.
+  - Real screenshot beats a diagram when proof exists: name the exact screen needed and
+    what must be hidden (names, emails, client data).
+  - Members and clients: niche, plus location if needed, never a name (unless Reyhan has
+    published their case study).
+  - Headings: plain English, Title Case, no full stop. H2s phrased as questions where natural.
+  - One CTA only (the closing block). FAQ 3 to 5 questions.
+  - No Clay in tool recommendations. Data/enrichment = RecruiterGTM Data (members, our own
+    product, state its limits) or Prospeo for everyone else. Apollo is retired.
+  - Internal links only to pages live in the sitemap; drafts go in a "link when live" note.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[SEO title, 60 characters or fewer, keyword included]</title>
+<meta name="description" content="[150 to 155 characters, keyword included]">
+<!-- PATH: /blog/[slug]   KEYWORD: [primary keyword]   PILLAR: [one of the 5]   LIBRARY TOPIC: [kind label for the card] -->
+<style>
+  body{margin:0;background:#FAFAF7;color:#1b1b1f;font:18px/1.7 Montserrat,-apple-system,Segoe UI,sans-serif}
+  header,footer{background:#0A0A0A;color:#FAFAF7;padding:48px 24px}
+  .col{max-width:680px;margin:0 auto;padding:0 24px}
+  .fig{max-width:988px;margin:32px auto;padding:20px;border:1px dashed #8A00FF;color:#5b2a8a;font-size:15px}
+  .answer{background:#fff;border:1px solid #e6e3ee;border-radius:8px;padding:12px 18px;margin:28px 0}
+  .take{background:#fff;border:1px solid #e6e3ee;padding:8px 24px;border-radius:8px}
+  h1{font-size:40px;line-height:1.15;margin:0 0 12px} h2{margin-top:48px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="col">
+    <h1>[Title: plain English, keyword in it]</h1>
+    <p class="dek">[Dek: one line saying what the reader leaves with]</p>
+    <p>[Published date] · [N] min read</p>
+  </div>
+</header>
+
+<!-- HERO: Figure / Shot / Video: [what it shows, built from this post's own facts]. Leave out rather than repeat something generic. -->
+<div class="fig">HERO FIGURE: [component + data]</div>
+
+<main class="col">
+  <p class="answer">[Short answer, 40 to 60 words. Answers the query on its own if lifted out.]</p>
+
+  <div class="take">
+    <ul>
+      <li>[Takeaway 1]</li>
+      <li>[Takeaway 2]</li>
+      <li>[Takeaway 3]</li>
+    </ul>
+  </div>
+
+  <!-- TOC: one entry per H2, short labels. -->
+
+  <section id="[section-id]">
+    <h2>[Question-Style Heading in Title Case]</h2>
+    <p>[First 1 to 3 sentences answer the heading directly.]</p>
+    <p>[Expand. 1 to 3 sentences per paragraph. One real number with a named source, or a first-hand one.]</p>
+    <!-- FIGURE: table / compare / flow / steps / matrix / bars / stats / cards / prompt / screenshot: [exact data from this section] -->
+    <div class="fig">FIGURE: [Kit component] - [title] - [data]</div>
+  </section>
+
+  <!-- Repeat sections. A figure about every 250 to 300 words. -->
+
+  <section id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <h3>[Question 1]</h3>
+    <p>[Answer in 1 to 3 sentences.]</p>
+    <!-- 3 to 5 questions. Same wording goes into the FAQPage JSON-LD. -->
+  </section>
+
+  <!-- LINK WHEN LIVE: [drafts this post should link to once published] -->
+</main>
+
+<footer>
+  <div class="col">
+    <!-- CTA (the only one on the page): ctaTitle + ctaSubtitle. Default = book a call. -->
+    <h2>[CTA title]</h2>
+    <p>[CTA subtitle, one or two sentences]</p>
+  </div>
+</footer>
+
+<!-- JSON-LD on publish: BlogPosting (author Reyhan Khan, datePublished, dateModified) + FAQPage. -->
+</body>
+</html>

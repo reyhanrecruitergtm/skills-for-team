@@ -23,7 +23,7 @@ Turns a warm-but-stale pipeline into a clean one, once a month, without Reyhan b
 - **A1. Summary before any move — ALWAYS.** Produce the named, bucketed summary and get Reyhan's explicit go-ahead before touching Attio. This is the whole point of the skill. Never move first.
 - **A2. Never send anything.** Emails = Gmail drafts only; LinkedIn = HeyReach/Slack drafts only. Ghost last-call messages go to Slack for approval, never straight out. (CORE: [[feedback_never_send_emails]])
 - **A3. Disqualify ONLY on the two explicit triggers** (see C). Silence ≠ disqualify. Timing/"not now" ≠ disqualify. When a reply is ambiguous, put it in **INCONCLUSIVE** and show Reyhan the verbatim text — do not guess.
-- **A4. Voicenotes / empty-body replies can't be read** — HeyReach does not transcribe them. Flag as INCONCLUSIVE with "voicenote — listen in LinkedIn", never infer sentiment.
+- **A4. Voicenotes:** HeyReach now transcribes them (`isVoiceNote`, `transcript`, `transcriptStatus` on each message; confirmed 2026-12-07 on Alina Morgan). Classify from the transcript and quote it. If `transcriptStatus` is PENDING, re-read in a minute; if FAILED / NO_SPEECH or the body is empty, flag INCONCLUSIVE with "voicenote, listen in LinkedIn" and never infer sentiment.
 - **A5. All drafted copy** runs through copy-engine + humanizer + rubrics before it reaches Reyhan (CORE: [[feedback_copy_engine_all_writing]]). Banned phrases apply ([[feedback_banned_copy_phrases]]).
 - **A6. Attio dedup / source-of-truth** — Attio is the pipeline source of truth ([[feedback_attio_is_pnl_source_of_truth]]). Match leads to records by **email**, not name (name search returns wrong same-named records).
 

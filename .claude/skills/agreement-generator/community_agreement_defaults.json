@@ -1,0 +1,34 @@
+{
+  "_comment": "Defaults for the STANDARD RecruiterGTM community bundle (decisions/log.md 2026-08-15). NOTE: fee_display and build_items are deliberately ABSENT -- they must come from the client config every time, so a missing Attio merge field fails loudly instead of inheriting a wrong price or a scope the client did not buy. NO refund mechanics and NO fee allocation: the deal is 12 months of community + support plus a DFY build, membership renews annually, client cancels before renewal if they want (Reyhan, 2026-09-08). NEVER add outcome numbers to any string here: the generator's A1 guard will refuse to render.",
+  "subtitle": "12-Month Membership + Done-For-You System Build",
+  "membership_months": 12,
+  "build_days": 21,
+  "existing_member": false,
+  "payment_method_line": "Payment is made via a payment link provided by RecruiterGTM.",
+  "scope_intro": "RecruiterGTM will install a done-for-you system inside the Client's business as a one-time build, and will support the Client for the membership term through the RecruiterGTM community. The Client owns everything built in their own tools and accounts.",
+  "membership_items": [
+    "The RecruiterGTM System - full course library, 5 stages (RecruiterOS, OperatorOS, OutboundOS, TrackingOS, ContentOS) across 40+ lessons",
+    "Weekly live Q&A calls - Wednesday strategy and Friday GTM systems implementation",
+    "In-Skool AI Guide trained on the course library and Q&A recordings",
+    "Templates, playbooks, and SOPs for recruitment systems",
+    "60-minute 1:1 systems roadmap call with Reyhan Khan",
+    "A bundle of five 1:1 support calls with the RecruiterGTM team, available at any point during the 12-month membership term",
+    "1:1 messaging support from Reyhan Khan during UK business hours, subject to reasonable use",
+    "1:1 message and implementation support from an assigned community manager",
+    "Access to the RecruiterGTM network of recruitment agency owners",
+    "All RecruiterGTM community member discounts and offers, on the same terms as every other member, including discounts on offshore talent hiring and on joining our in-person mastermind events",
+    "Where a named individual is unavailable, RecruiterGTM may substitute a suitably qualified representative. RecruiterGTM may substitute a materially equivalent community platform or format."
+  ],
+  "not_included": [
+    "Third-party tool subscriptions, licences, and usage or data credits, which are contracted and paid for by the Client directly",
+    "Response handling, follow-up conversations, and meeting booking arising from campaigns",
+    "Ongoing day-to-day campaign management beyond the build and launch described in Section 1.1",
+    "Any integration or system not expressly listed in Section 1.1"
+  ],
+  "client_responsibilities": [
+    "Provide timely access to the tools, accounts, and records required for the build",
+    "Hold and maintain their own subscriptions for any third-party tools used in the build, on plans that meet the requirements in Section 8.2",
+    "Review and respond to requests for input, feedback, and approval within a reasonable period",
+    "Keep account credentials and access secure, and notify RecruiterGTM of any change that affects the build"
+  ]
+}

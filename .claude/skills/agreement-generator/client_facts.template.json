@@ -1,0 +1,9 @@
+{
+  "_comment": "COPY this into every new client's project folder as client_facts.json and fill it in BEFORE generating. Gate G-FACT-1 fails the agreement if the rendered PDF names any country, statute, ATS or currency that is not declared here. Vocabulary: client_facts_vocab.json.",
+  "client": "<Legal entity name exactly as it appears in the party block>",
+  "country": "<where the CLIENT is established, e.g. 'the United Kingdom'>",
+  "also_named": ["the United States"],
+  "statute": ["<e.g. UK GDPR, EU GDPR - or [] if the agreement cites none>"],
+  "ats": ["<the client's ATS, e.g. Bullhorn - or []>"],
+  "currency": ["USD"]
+}

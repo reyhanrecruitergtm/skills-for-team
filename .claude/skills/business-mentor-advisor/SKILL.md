@@ -9,6 +9,10 @@ Reyhan's personal board of advisors. 8 mentors whose frameworks, principles, and
 - **Always read `memory/wiki/projects/project_business_avenues.md` FIRST** whenever the conversation touches new offers, new revenue streams, ventures, expansion, "what should we launch", or growth strategy. That note is the single home for all of Reyhan's business-avenue ideas (8 as of Jul 2026: agency team-training subscription, corporate TA team trainings 10–200, Pulse SaaS, RaaS advisory, events, Market Pulse sponsorship, GTME certification, newsletter sponsorship).
 - Advise against/for ideas already in the backlog before proposing brand-new ones; new ideas raised in session get APPENDED to that note, never scattered elsewhere.
 
+### B. Coaching Diary (added 2026-12-02)
+- **Every session of this skill ends with a dated entry in `decisions/coaching-diary.md`** (newest first): what Reyhan said, the constraint, the mentor lens applied, commitments, open questions. Weekly board meetings included. Cross-cutting rule: [[feedback_coaching_diary_every_discussion]].
+- **Read `projects/growth-plan-2027/README.md` first** on any 2027 growth, hiring, pricing, content or events question. It holds the $1M plan and the model.
+
 ## When to Use (Auto-Invoke)
 - Pricing decisions or contract negotiations
 - Hiring, firing, or team structure decisions
@@ -168,3 +172,65 @@ Set prices + confirm which survive before publishing. (The old $997/mo Fractiona
 - Always read the actual mentor file before advising (don't rely on summaries above)
 - When generating content ideas, adapt the mentor's language to Reyhan's voice (British English, anti-fluff, practitioner not consultant)
 - Perplexity research skill can be used to get updated info on any mentor if needed
+
+---
+
+## The Weekly Board Meeting (added 2026-09-12)
+
+The weekly cadence sitting under [[monthly-planning]]. Monthly is too slow to catch a bad month — you find out on the 30th. This catches it on day 7.
+
+**Invoke:** `/business-mentor-advisor weekly`
+**Slot:** the recurring "Business Coaching with Claude" calendar block. 60 min, solo, Reyhan + Claude.
+**Ladder:** weekly (this) → monthly ([[monthly-planning]]) → quarterly (`context/goals.md` reset).
+
+### Locked Rules
+
+#### W1. Seven numbers, never more
+The scorecard is exactly the seven below. Same seven every week, always shown as **this week vs 4-week average** — a single week is noise at this deal volume. Adding an eighth metric requires retiring one.
+
+#### W2. Acquisition is the point
+The Founders Cockpit (`recruitergtm.io/cockpit`, registry `~/pulse-agency/src/lib/cockpit-metrics.ts`) has 31 metrics and **all of them are delivery-side** — members, placements, sprints, reports, red accounts. It has no metric for pipeline, close rate, deal age, or source mix. Per [[monthly-planning]] Rule A, acquisition is Reyhan's own number and nobody else's. That is exactly what this session measures. Never duplicate a cockpit delivery metric here — pull it from the cockpit and move on.
+
+#### W3. Attio `deal_value` is CONTRACT value, never MRR
+A $7,500 OutboundOS Retainer is a 90-day pilot = $2,500/mo. A $1,497 community sale is one-time cash. **Never sum `deal_value` and call it MRR, and never divide it into a monthly figure without checking `deal_type`.** Convert per deal type or state the number as contract value. This is the single easiest way to report a wrong number in this session.
+
+#### W4. Pull every number, never carry one forward
+Sources: Attio Sales Pipeline 2026 (pipeline, closes, source mix) · Pulse (`list_retainers`, `list_placements`) · **Skool for member count — NEVER Pulse's `list_community_members`, its email sync undercounts ([[feedback_member_count_source]])** · `finance/p&l/<month>.md` (collected cash) · the cockpit (delivery). If a number can't be pulled, **ask Reyhan — never estimate** ([[feedback_preflight_check]]).
+- **P&L access is gated:** [[feedback_no_financial_docs_access]] forbids opening P&L files unless Reyhan asks in that session. For this session he has asked, standing — the weekly reads `finance/p&l/` and nothing else financial. Bank records, Whop pulls, payroll detail stay closed unless he asks separately.
+
+#### W5. Ends with one constraint and max three commitments
+A session that ends without a decision was a status update. Close every run with: **one named constraint** (Hormozi — one at a time, never a list), **max three commitments**, logged to Pulse (Internal retainer) + `decisions/log.md`. No commitment without a date.
+
+#### W6. Mentor board applies to the constraint, not the readout
+Don't narrate frameworks over the numbers. Read the seven, name the constraint, *then* pull the 2-3 relevant mentors per the Decision Type → Mentor map above. Numbers first, lens second.
+
+---
+
+### The Seven Numbers
+
+| # | Metric | Definition | Source | Why it earns its place |
+|---|---|---|---|---|
+| 1 | **Committed MRR** | Recurring only — retainers + in-flight pilots at their *monthly* rate. Excludes one-time cash. | Pulse retainers × rate, reconciled to P&L | The $60k number. The only lagging metric here. |
+| 2 | **Late-stage pipeline** | Count + value in `Proposal Sent` + `Interested + Negotiation` + `Ready to Sign`. | Attio | Where the money already is. Almost always the constraint before lead gen is. |
+| 3 | **Stale proposals** | Deals in `Proposal Sent` aged >14 days. | Attio | `context/work.md` targets proposal→close in <14 days. Anything older is decaying. |
+| 4 | **Closes + avg deal value** | Won this week; avg contract value on a rolling 4 weeks. | Attio | Price is a faster lever than volume. Watch avg value, not just count. |
+| 5 | **Source mix of closes** | Won deals by `source`, rolling 90 days. Warm (network/referral/organic/community) vs paid outbound. | Attio | Tells you whether the outbound engine is actually producing revenue or just activity. |
+| 6 | **Retainer renewal gap** | Active retainers in Pulse vs retainers that actually billed last month. | Pulse + P&L | Catches the silent leak — accounts past the 100-day window that never converted to month-to-month. |
+| 7 | **Operator hours** | Hours Reyhan spent on work a department owner should own. Self-reported. | Reyhan | `context/goals.md` defines a good quarter as Coach/Architect over Operator. Unmeasured means unmoved. |
+
+### Two more, switched on above $60k
+- **Revenue per GTME** — above $60k the constraint moves from acquisition to delivery capacity. Trend it before you hit the wall.
+- **Inbound share of booked calls** — $60k is reachable on grind. $100k is not, at this headcount. This is the metric that says whether the authority play (LinkedIn, YouTube, newsletter, SEO) converts.
+
+---
+
+### Run Order
+
+**1. Read the seven** (5 min) — scorecard, this week vs 4-week average. No commentary yet.
+**2. Name the constraint** (10 min) — the ONE number blocking the next $10k. One only.
+**3. Apply the board** (25 min) — 2-3 mentors on that constraint via the Decision Type map. Argue it properly.
+**4. Decide** (15 min) — max three commitments, each with a date and an owner.
+**5. Log** (5 min) — Pulse tasks + `decisions/log.md` + scorecard row.
+
+### Scorecard
+`projects/weekly-board/scorecard.xlsx` — one tab per quarter, one row per week. Columns: Week | MRR | Late-stage (n/$) | Stale proposals | Closes | Avg deal | Warm % | Renewal gap | Operator hrs | Constraint | Commitments. Build + update the file ([[feedback_drive_trackers_as_docx]] — `.xlsx` here, it is genuinely spreadsheet-shaped).
